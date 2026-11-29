@@ -1,0 +1,3493 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>موقع تحصيلي الأحياء (نصل للقمة بأحيائنا)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0c2340;
+      --indigo: #1e3a8a;
+      --royal: #0284c7;
+      --sky: #0ea5e9;
+      --sky-light: #e0f2fe;
+      --sky-soft: #f0f9ff;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --success: #059669;
+      --success-bg: #ecfdf5;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --gold: #d97706;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--indigo) 55%, var(--royal) 100%);
+      color: #fff;
+      padding: 1rem 1.5rem;
+      box-shadow: 0 4px 20px rgba(12, 35, 64, 0.18);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+    }
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+    }
+    .brand-title h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .brand-title p {
+      font-size: 0.8rem;
+      color: #bae6fd;
+      font-weight: 600;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      font-family: inherit;
+      border: none;
+      border-radius: 10px;
+      padding: 0.55rem 1.1rem;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .btn-light {
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.28);
+    }
+    .btn-light:hover { background: rgba(255,255,255,0.28); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--royal), var(--indigo));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(2, 132, 199, 0.35); }
+    .btn-outline {
+      background: #fff;
+      color: var(--indigo);
+      border: 1.5px solid var(--royal);
+    }
+    .btn-outline:hover { background: var(--sky-soft); }
+    .btn-gold {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+    }
+
+    main {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem;
+      flex: 1;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--indigo) 0%, var(--royal) 60%, var(--sky) 100%);
+      border-radius: 20px;
+      padding: 2rem;
+      color: #fff;
+      margin-bottom: 2rem;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(2, 132, 199, 0.2);
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .badge {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .hero h2 {
+      font-size: 1.85rem;
+      font-weight: 900;
+      margin-bottom: 0.5rem;
+    }
+    .hero p {
+      font-size: 1rem;
+      color: #e0f2fe;
+      max-width: 750px;
+      margin-bottom: 1.4rem;
+    }
+    .progress-box {
+      background: rgba(12, 35, 64, 0.45);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 14px;
+      padding: 1rem 1.25rem;
+    }
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 0.75rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #bae6fd);
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+    .progress-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: #bae6fd;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.2rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .section-header h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    .course-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 1.4rem;
+      border: 1.5px solid #e2e8f0;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .course-card:hover {
+      border-color: var(--sky);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(2, 132, 199, 0.12);
+    }
+    .course-num {
+      display: inline-block;
+      background: var(--sky-light);
+      color: var(--indigo);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 8px;
+      margin-bottom: 0.75rem;
+      width: fit-content;
+    }
+    .course-card h4 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 0.4rem;
+    }
+    .course-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1.1rem;
+    }
+    .course-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.85rem;
+      border-top: 1px solid #f1f5f9;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--royal);
+    }
+
+    .chapters-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+    .chapter-card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 1.35rem;
+      border: 1.5px solid #e2e8f0;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    .chapter-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+    .chapter-head h4 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .status-pill {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .status-done { background: var(--success-bg); color: var(--success); }
+    .status-pending { background: var(--sky-soft); color: var(--royal); }
+    .lessons-list {
+      list-style: none;
+      margin-bottom: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .lesson-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #f8fafc;
+      padding: 0.5rem 0.75rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      border: 1px solid #e2e8f0;
+    }
+    .lesson-btn {
+      background: var(--sky-light);
+      color: var(--indigo);
+      border: none;
+      padding: 0.25rem 0.65rem;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lesson-btn:hover { background: var(--royal); color: #fff; }
+    .chapter-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .quiz-container {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .quiz-card {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 1.75rem;
+      border: 1.5px solid #e2e8f0;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      margin-bottom: 1.25rem;
+    }
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--royal);
+    }
+    .diagram-box {
+      background: var(--sky-soft);
+      border: 1.5px solid #bae6fd;
+      border-radius: 14px;
+      padding: 1rem;
+      margin: 1rem 0;
+      text-align: center;
+    }
+    .diagram-caption {
+      font-size: 0.82rem;
+      color: var(--indigo);
+      font-weight: 700;
+      margin-top: 0.4rem;
+    }
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 1.25rem;
+    }
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .option-btn {
+      text-align: right;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.9rem 1.1rem;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--royal);
+      background: var(--sky-soft);
+    }
+    .option-btn.selected {
+      border-color: var(--royal);
+      background: var(--sky-light);
+      color: var(--indigo);
+      font-weight: 800;
+    }
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+      color: var(--success);
+      font-weight: 800;
+    }
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+      color: var(--danger);
+      font-weight: 800;
+    }
+    .explanation-box {
+      margin-top: 1.1rem;
+      padding: 1rem 1.2rem;
+      border-radius: 12px;
+      background: #eff6ff;
+      border-right: 4px solid var(--royal);
+      font-size: 0.95rem;
+      color: var(--navy);
+    }
+
+    .result-summary {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 2rem;
+      text-align: center;
+      border: 1.5px solid #e2e8f0;
+      margin-bottom: 1.5rem;
+    }
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--indigo), var(--sky));
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      font-size: 1.75rem;
+      font-weight: 900;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.25);
+    }
+    .certificate-wrapper {
+      background: #fff;
+      border: 8px double var(--indigo);
+      border-radius: 16px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+      position: relative;
+      max-width: 780px;
+      margin: 1.5rem auto;
+      box-shadow: 0 12px 32px rgba(12, 35, 64, 0.12);
+      background-image: radial-gradient(circle at top right, #f0f9ff 0%, #ffffff 60%);
+    }
+    .cert-header {
+      color: var(--royal);
+      font-weight: 800;
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+    }
+    .cert-title {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 1rem;
+    }
+    .cert-student {
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--indigo);
+      border-bottom: 2px dashed var(--sky);
+      display: inline-block;
+      padding: 0.2rem 2rem;
+      margin: 0.75rem 0;
+    }
+    .cert-body {
+      font-size: 1.05rem;
+      color: var(--text);
+      max-width: 600px;
+      margin: 0.75rem auto 1.75rem;
+    }
+    .cert-signatures {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid #cbd5e1;
+    }
+    .sig-block h5 {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+    .sig-block p {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 1rem;
+    }
+    .modal-backdrop.active { display: flex; }
+    .modal-box {
+      background: #fff;
+      border-radius: 16px;
+      padding: 1.75rem;
+      max-width: 440px;
+      width: 100%;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .modal-box h4 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+    .modal-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 1rem;
+      margin: 0.85rem 0 1.25rem;
+    }
+
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.88rem;
+      margin-top: 3rem;
+    }
+    footer strong { color: #38bdf8; }
+
+    .hidden { display: none !important; }
+
+    @media print {
+      body * { visibility: hidden; }
+      #certPrintArea, #certPrintArea * { visibility: visible; }
+      #certPrintArea {
+        position: fixed;
+        inset: 0;
+        margin: 0;
+        width: 100%;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand" onclick="goHome()">
+        <div class="brand-icon">🧬</div>
+        <div class="brand-title">
+          <h1>موقع تحصيلي الأحياء (نصل للقمة بأحيائنا)</h1>
+          <p>إعداد المعلمة: حنين الزهراني • مديرة المدرسة: د. ساره عسيري</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-light" onclick="openNameModal()">👩‍🎓 <span id="headerStudentName">الطالبة المتميزة</span></button>
+        <button class="btn btn-light" onclick="goHome()">🏠 الرئيسية</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="homeView">
+      <div class="hero">
+        <div class="hero-badges">
+          <span class="badge">أهلاً بكِ يا <span id="heroStudentName">الطالبة المتميزة</span></span>
+          <span class="badge">إعداد المعلمة: حنين الزهراني | مديرة المدرسة: د. ساره عسيري</span>
+        </div>
+        <h2>موقع تحصيلي الأحياء (نصل للقمة بأحيائنا)</h2>
+        <p>منصة تفاعلية منظمة بدقة وفق المنهج الدراسي السعودي وأنماط أسئلة الاختبار التحصيلي، مزودة برسوم علمية توضيحية دقيقة، وشرح علمي موثق لجميع الأخطاء، وشهادات إتمام فورية لكل فصل.</p>
+        <div class="progress-box">
+          <div class="progress-top">
+            <span>نسبة الإنجاز الكلية في المنهج (<span id="completedCount">0</span> من 26 فصلاً) • إجمالي الأسئلة: <span id="totalQuestionsCount">0</span> سؤالاً</span>
+            <span id="progressPercent">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-bottom">
+            <span style="cursor:pointer; text-decoration:underline;" onclick="openNameModal()">تعديل اسم الطالبة للشهادات</span>
+            <span>أسئلة تحصيلي محققة علمياً لكل درس وفصل</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h3>المقررات الدراسية الأربعة</h3>
+        <span style="color: var(--muted); font-size: 0.9rem; font-weight: 600;">اختاري المقرر للبدء بالتدريب</span>
+      </div>
+
+      <div class="courses-grid" id="coursesGrid"></div>
+    </section>
+
+    <section id="chaptersView" class="hidden">
+      <div class="section-header">
+        <div>
+          <button class="btn btn-outline" onclick="goHome()" style="margin-bottom:0.6rem;">→ العودة للمقررات</button>
+          <h3 id="courseTitleHeader">مقرر أحياء 1</h3>
+        </div>
+      </div>
+      <div class="chapters-list" id="chaptersList"></div>
+    </section>
+
+    <section id="quizView" class="hidden">
+      <div class="quiz-container">
+        <div style="margin-bottom: 1rem;">
+          <button class="btn btn-outline" id="backFromQuizBtn">→ العودة للفصول</button>
+        </div>
+        <div class="quiz-card">
+          <div class="quiz-meta">
+            <span id="quizSubtitle">الفصل الأول</span>
+            <span id="questionCounter">السؤال 1 من 2</span>
+          </div>
+          <div id="questionArea"></div>
+          <div style="display:flex; justify-content:space-between; margin-top:1.5rem; gap:0.75rem; flex-wrap:wrap;">
+            <button class="btn btn-outline" id="prevQuestionBtn" onclick="prevQuestion()">السابق</button>
+            <button class="btn btn-primary" id="nextQuestionBtn" onclick="nextQuestion()">التالي</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultsView" class="hidden">
+      <div class="quiz-container">
+        <div class="result-summary">
+          <div class="score-circle">
+            <span id="finalScoreText">100%</span>
+          </div>
+          <h3 id="resultHeading" style="font-size:1.5rem; color:var(--navy); margin-bottom:0.4rem;">أحسنتِ يا بطلة!</h3>
+          <p id="resultDetails" style="color:var(--muted); margin-bottom:1.25rem;"></p>
+          <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="retryQuiz()">🔄 إعادة الاختبار</button>
+            <button class="btn btn-gold" id="showCertBtn" onclick="toggleCertificate()">🏅 عرض شهادة الإنجاز</button>
+            <button class="btn btn-outline" id="backFromResultBtn">العودة للفصول</button>
+          </div>
+        </div>
+
+        <div id="certSection" class="hidden">
+          <div id="certPrintArea" class="certificate-wrapper">
+            <div class="cert-header">موقع تحصيلي الأحياء (نصل للقمة بأحيائنا)</div>
+            <div class="cert-title">شهادة شكر وتقدير وإنجاز</div>
+            <p style="font-size:1rem; color:var(--muted);">يسر إدارة الموقع تكريم الطالبة المتميزة:</p>
+            <div class="cert-student" id="certStudentName">الطالبة المتميزة</div>
+            <p class="cert-body" id="certBodyText">
+              وذلك لاجتيازها تدريبات مقرر الأحياء بنجاح وتفوق، متمنين لها دوام التوفيق والوصول إلى القمة في الاختبار التحصيلي.
+            </p>
+            <div class="cert-signatures">
+              <div class="sig-block">
+                <h5>إعداد المعلمة</h5>
+                <p>حنين الزهراني</p>
+              </div>
+              <div class="sig-block">
+                <h5>مديرة المدرسة</h5>
+                <p>د. ساره عسيري</p>
+              </div>
+            </div>
+          </div>
+          <div style="text-align:center; margin-bottom:2rem;">
+            <button class="btn btn-primary" onclick="window.print()">🖨️ طباعة الشهادة / حفظ PDF</button>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h3>مراجعة الإجابات والتفسير العلمي</h3>
+          <button class="btn btn-outline" id="filterWrongBtn" onclick="toggleWrongFilter()">عرض الأخطاء فقط</button>
+        </div>
+        <div id="reviewContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="nameModal">
+    <div class="modal-box">
+      <h4>اسم الطالبة للشهادة</h4>
+      <p style="font-size:0.88rem; color:var(--muted);">اكتبي اسمكِ الثلاثي ليظهر في شهادة الإنجاز بعد إتمام الفصول:</p>
+      <input type="text" id="studentNameInput" class="modal-input" placeholder="مثال: سارة محمد العتيبي" />
+      <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
+        <button class="btn btn-outline" onclick="closeNameModal()">إلغاء</button>
+        <button class="btn btn-primary" onclick="saveStudentName()">حفظ الاسم</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    جميع الحقوق محفوظة لـ <strong>موقع تحصيلي الأحياء (نصل للقمة بأحيائنا)</strong> • إعداد المعلمة: <strong>حنين الزهراني</strong> • مديرة المدرسة: <strong>د. ساره عسيري</strong>
+  </footer>
+
+  <script>
+    const curriculum = [
+      {
+        id: 'bio1',
+        num: '01',
+        title: 'أحياء 1',
+        desc: 'دراسة الحياة، تصنيف المخلوقات، البكتيريا والفيروسات، الطلائعيات، الفطريات، واللافقاريات.',
+        chapters: [
+          {
+            id: 'b1_c1',
+            title: 'الفصل 1: دراسة الحياة',
+            lessons: ['مدخل إلى علم الأحياء', 'طبيعة العلم وطرائقه'],
+            questions: [
+              {
+                lesson: 'طبيعة العلم وطرائقه',
+                q: 'في تجربة لدراسة أثر شدة الإضاءة في نمو ساق نبات، يُمثل المتغير التابع في الرسم البياني بـ:',
+                svg: `<svg width="280" height="150" viewBox="0 0 280 150" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="40" y1="120" x2="250" y2="120" stroke="#0c2340" stroke-width="2"/>
+                  <line x1="40" y1="20" x2="40" y2="120" stroke="#0c2340" stroke-width="2"/>
+                  <polyline fill="none" stroke="#0284c7" stroke-width="3" points="40,110 90,90 140,65 190,40 240,25"/>
+                  <text x="145" y="142" font-size="11" fill="#0c2340" text-anchor="middle" font-family="Cairo">شدة الإضاءة (لوكس)</text>
+                  <text x="15" y="70" font-size="11" fill="#0c2340" transform="rotate(-90 15,70)" text-anchor="middle" font-family="Cairo">طول الساق (سم)</text>
+                </svg>`,
+                caption: 'العلاقة بين شدة الإضاءة وطول الساق',
+                options: ['شدة الإضاءة', 'طول ساق النبات', 'نوع التربة', 'مدة التجربة'],
+                answer: 1,
+                exp: 'المتغير التابع هو العامل الذي يتغير وينتج عن المتغير المستقل؛ فبتغير شدة الإضاءة (المستقل) يتغير طول الساق (التابع) ويُقاس أثناء التجربة.'
+              },
+              {
+                lesson: 'مدخل إلى علم الأحياء',
+                q: 'تُعد قدرة جسم الإنسان على الحفاظ على ثبات درجة حرارته عند 37°م رغم تغير حرارة الجو مثالاً على:',
+                options: ['التكيف', 'الاتزان الداخلي', 'النمو', 'الاستجابة للمثير'],
+                answer: 1,
+                exp: 'الاتزان الداخلي هو تنظيم المخلوق الحي لظروفه الداخلية للحفاظ على استقرار حياته رغم التغيرات البيئية الخارجية.'
+              },
+              {
+                lesson: 'مدخل إلى علم الأحياء',
+                q: 'أي مما يلي يمثل دراسة التركيب والوظيفة للمخلوقات الحية الدقيقة جداً؟',
+                options: ['البيئة', 'الأحياء الدقيقة', 'التشريح المقارن', 'الوراثة'],
+                answer: 1,
+                exp: 'علم الأحياء الدقيقة يختص بدراسة الكائنات المجهرية الدقيقة مثل البكتيريا والفطريات المجهرية والطلائعيات.'
+              },
+              {
+                lesson: 'مدخل إلى علم الأحياء',
+                q: 'أي خاصية تميز المخلوق الحي عن الجماد وتجعله قادراً على إنتاج أفراد جديدة من نوعه؟',
+                options: ['الحركة', 'التكاثر', 'التغير الحراري', 'الذوبان'],
+                answer: 1,
+                exp: 'التكاثر هو إنتاج أفراد جديدة لضمان استمرار النوع وبقائه.'
+              },
+              {
+                lesson: 'مدخل إلى علم الأحياء',
+                q: 'أي العبارات التالية تصف التكيف بشكل أدق؟',
+                options: ['تغير داخلي لحظي لتثبيت الحرارة', 'صفة موروثة تساعد المخلوق الحي على البقاء في بيئته', 'زيادة حجم الخلايا فقط', 'استجابة مؤقتة للضوء'],
+                answer: 1,
+                exp: 'التكيف صفة وراثية تزيد من قدرة المخلوق الحي على البقاء والتكاثر في بيئته.'
+              },
+              {
+                lesson: 'مدخل إلى علم الأحياء',
+                q: 'دراسة العلاقات المتبادلة بين المخلوقات الحية وبيئتها تُعد مجالاً لعلم:',
+                options: ['البيئة', 'الفيزياء الحيوية', 'الجيولوجيا', 'الكيمياء العضوية'],
+                answer: 0,
+                exp: 'علم البيئة يدرس التفاعلات بين المخلوقات الحية وبيئتها الحيوية واللاحيوية.'
+              },
+              {
+                lesson: 'مدخل إلى علم الأحياء',
+                q: 'زيادة كتلة المخلوق الحي وعدد خلاياه مع الزمن تعبر عن:',
+                options: ['التكيف', 'النمو', 'الاتزان الداخلي', 'الاستجابة'],
+                answer: 1,
+                exp: 'النمو هو زيادة كتلة المخلوق الحي أو عدد خلاياه خلال دورة حياته.'
+              },
+              {
+                lesson: 'طبيعة العلم وطرائقه',
+                q: 'الفرضية العلمية الصحيحة يجب أن تكون:',
+                options: ['غير قابلة للاختبار', 'قابلة للاختبار والقياس والتجريب', 'مبنية على العاطفة فقط', 'حقيقة مطلقة لا تتغير'],
+                answer: 1,
+                exp: 'الفرضية تفسير قابل للاختبار يمكن إثبات صحته أو خطؤه عبر الملاحظة والتجربة.'
+              },
+              {
+                lesson: 'طبيعة العلم وطرائقه',
+                q: 'المجموعة الضابطة في التجربة العلمية تُستخدم لـ:',
+                options: ['إضافة جميع المتغيرات المستقلة', 'المقارنة وقياس أثر المتغير المستقل', 'إلغاء المتغير التابع', 'زيادة الخطأ التجريبي'],
+                answer: 1,
+                exp: 'المجموعة الضابطة هي معيار المقارنة الذي لا يتعرض للمتغير المستقل لبيان أثر التغير في المجموعة التجريبية.'
+              },
+              {
+                lesson: 'طبيعة العلم وطرائقه',
+                q: 'التفسير العلمي المدعوم بنتائج تجارب وملاحظات متعددة ومستقلة يُسمى:',
+                options: ['فرضية', 'نظرية علمية', 'تخميناً', 'ملاحظة أولية'],
+                answer: 1,
+                exp: 'النظرية العلمية تفسير لظاهرة طبيعية مدعوم بأدلة وبراهين متكررة من تجارب متعددة.'
+              },
+              {
+                lesson: 'طبيعة العلم وطرائقه',
+                q: 'المعلومة التي تُجمع عن طريق الحواس الخمس أو أدوات القياس تُعد:',
+                options: ['استنتاجاً', 'ملاحظة', 'فرضية', 'قانوناً'],
+                answer: 1,
+                exp: 'الملاحظة هي جمع معلومات مباشرة باستخدام الحواس أو الأجهزة العلمية.'
+              },
+              {
+                lesson: 'طبيعة العلم وطرائقه',
+                q: 'أي مما يلي يُعد قانوناً علمياً؟',
+                options: ['وصف علاقة ثابتة في الطبيعة مثل الجاذبية', 'تفسير لسبب حدوث مرض معين', 'رأي شخصي لعالم', 'خطوة أولى قبل طرح السؤال'],
+                answer: 0,
+                exp: 'القانون العلمي يصف علاقة أو قاعدة تحدث باستمرار في الطبيعة دون أن يفسر سبب حدوثها بالضرورة.'
+              }
+            ]
+          },
+          {
+            id: 'b1_c2',
+            title: 'الفصل 2: تنظيم تنوع الحياة',
+            lessons: ['تاريخ التصنيف', 'التصنيف الحديث'],
+            questions: [
+              {
+                lesson: 'التصنيف الحديث',
+                q: 'أي الممالك التالية تُصنف مخلوقاتها ضمن فوق مملكة البدائيات وتعيش في بيئات قاسية كالينابيع الحارة؟',
+                options: ['مملكة الطلائعيات', 'مملكة البدائيات (البكتيريا القديمة)', 'مملكة الفطريات', 'مملكة البكتيريا الحقيقية'],
+                answer: 1,
+                exp: 'فوق مملكة البدائيات تضم مملكة البدائيات فقط، وتتميز خلاياها بجدار خلوي خالٍ من البيبتيدوجلايكان وتعيش في ظروف قاسية.'
+              },
+              {
+                lesson: 'تاريخ التصنيف',
+                q: 'الاسم العلمي الصحيح للذئب الرمادي وفق نظام التسمية الثنائية هو:',
+                options: ['Canis lupus', 'canis Lupus', 'Canis Lupus', 'CANIS LUPUS'],
+                answer: 0,
+                exp: 'في نظام التسمية الثنائية يُكتب اسم الجنس أولاً بحرف أول كبير (Canis) متبوعاً باسم النوع بحرف صغير (lupus)، ويكتبان بخط مائل.'
+              },
+              {
+                lesson: 'تاريخ التصنيف',
+                q: 'العالم الذي وضع نظام التسمية الثنائية وطور نظام تصنيف هرمي للمخلوقات الحية هو:',
+                options: ['أرسطو', 'كارلوس لينيوس', 'داروين', 'باستور'],
+                answer: 1,
+                exp: 'أسس كارلوس لينيوس نظام التسمية الثنائية وصنف المخلوقات وفق تسلسل هرمي.'
+              },
+              {
+                lesson: 'تاريخ التصنيف',
+                q: 'أي المستويات التصنيفية التالية يُعد الأوسع ويضم أكبر عدد من المخلوقات الحية؟',
+                options: ['النوع', 'الجنس', 'الفصيلة', 'المملكة'],
+                answer: 3,
+                exp: 'المملكة أوسع من الفصيلة والجنس والنوع وتضم عدداً أكبر من المخلوقات المتنوعة.'
+              },
+              {
+                lesson: 'تاريخ التصنيف',
+                q: 'أي المستويات التصنيفية التالية يُعد الأكثر تحديداً والأدق تشابهاً بين أفراده؟',
+                options: ['الرتبة', 'الطائفة', 'النوع', 'الشعبة'],
+                answer: 2,
+                exp: 'النوع هو أدق مستوى تصنيفي ويضم مخلوقات متشابهة جداً تتزاوج فيما بينها وتنتج نسلاً خصباً.'
+              },
+              {
+                lesson: 'تاريخ التصنيف',
+                q: 'اعتمد أرسطو في تصنيفه للمخلوقات الحية على:',
+                options: ['تسلسل الحمض النووي', 'الصفات الشكلية وسلوك الحيوان وبيئته', 'تركيب الرايبوسوم', 'الخلايا الجذعية'],
+                answer: 1,
+                exp: 'صنف أرسطو الحيوانات بناءً على شكلها وسلوكها وبيئتها (هواء، ماء، يابسة).'
+              },
+              {
+                lesson: 'تاريخ التصنيف',
+                q: 'يضم الجنس الواحد عادةً:',
+                options: ['مملكة واحدة', 'نوعاً واحداً أو أكثر من الأنواع المتقاربة', 'عدة شعب مختلفة', 'جميع الطلائعيات'],
+                answer: 1,
+                exp: 'الجنس يضم نوعاً واحداً أو مجموعة أنواع متقاربة جداً تشترك في صفات عديدة.'
+              },
+              {
+                lesson: 'التصنيف الحديث',
+                q: 'يعتمد التصنيف الحديث للمخلوقات الحية بشكل أساسي على:',
+                options: ['لون الجلد فقط', 'الصفات المشتركة والتركيب الخلوي والبيانات الوراثية', 'حجم المخلوق الحي', 'مكان وجوده فقط'],
+                answer: 1,
+                exp: 'يعتمد التصنيف الحديث على التشريح المقارن والتطور الجنيني والتركيب الخلوي وتسلسل DNA و RNA.'
+              },
+              {
+                lesson: 'التصنيف الحديث',
+                q: 'كم عدد فوق الممالك في نظام التصنيف الحديث المعتمد؟',
+                options: ['فوق مملكة واحدة', 'فوق مملكتان', 'ثلاث فوق ممالك', 'أربع فوق ممالك'],
+                answer: 2,
+                exp: 'يقسم التصنيف الحديث المخلوقات إلى ثلاث فوق ممالك: البدائيات، البكتيريا، وحقيقيات النوى.'
+              },
+              {
+                lesson: 'التصنيف الحديث',
+                q: 'تتبع الفطريات والنباتات والحيوانات والطلائعيات جميعها فوق مملكة:',
+                options: ['البدائيات', 'البكتيريا', 'حقيقيات النوى', 'الفيروسات'],
+                answer: 2,
+                exp: 'جميع هذه الممالك خلاياها حقيقية النوى محاطة بغشاء نووي وتحتوي على عضيات غشائية.'
+              },
+              {
+                lesson: 'التصنيف الحديث',
+                q: 'أي مما يلي يميز خلايا حقيقيات النوى عن بدائيات النوى؟',
+                options: ['وجود نواة محددة بغشاء وعضيات غشائية', 'غياب الغشاء البلازمي', 'وجود البيبتيدوجلايكان في الجدار الخلوي', 'عدم وجود مادة وراثية'],
+                answer: 0,
+                exp: 'تمتلك حقيقيات النوى نواة حقيقية محاطة بغشاء وعضيات متخصصة داخل السيتوبلازم.'
+              },
+              {
+                lesson: 'التصنيف الحديث',
+                q: 'تضم فوق مملكة البكتيريا مملكة واحدة هي:',
+                options: ['مملكة البدائيات', 'مملكة البكتيريا الحقيقية', 'مملكة الطلائعيات', 'مملكة الفطريات'],
+                answer: 1,
+                exp: 'تضم فوق مملكة البكتيريا مملكة البكتيريا فقط.'
+              }
+            ]
+          },
+          {
+            id: 'b1_c3',
+            title: 'الفصل 3: البكتيريا والفيروسات',
+            lessons: ['البكتيريا', 'الفيروسات والبريونات'],
+            questions: [
+              {
+                lesson: 'الفيروسات والبريونات',
+                q: 'في الفيروسات الارتجاعية (مثل فيروس HIV)، يقوم إنزيم النسخ العكسي بتحويل:',
+                svg: `<svg width="260" height="140" viewBox="0 0 260 140" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="130" cy="70" r="52" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+                  <polygon points="130,35 160,55 150,95 110,95 100,55" fill="#bae6fd" stroke="#1e3a8a" stroke-width="2"/>
+                  <path d="M118,62 Q130,52 142,62 T142,82" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+                  <circle cx="122" cy="78" r="5" fill="#0c2340"/>
+                  <text x="215" y="45" font-size="11" fill="#0c2340" font-family="Cairo">محفظة بروتينية</text>
+                  <text x="215" y="85" font-size="11" fill="#dc2626" font-family="Cairo">مادة RNA</text>
+                </svg>`,
+                caption: 'تركيب الفيروس الارتجاعي',
+                options: ['DNA إلى RNA', 'RNA إلى DNA', 'البروتين إلى RNA', 'DNA إلى بروتين'],
+                answer: 1,
+                exp: 'مادة الوراثة في الفيروسات الارتجاعية هي RNA، ويقوم إنزيم النسخ العكسي بنسخ شريط DNA مزدوج انطلاقاً من RNA داخل خلية العائل.'
+              },
+              {
+                lesson: 'البكتيريا',
+                q: 'تتكون الجدر الخلوية لمعظم البكتيريا الحقيقية من مادة:',
+                options: ['الكايتين', 'السليلوز', 'البيبتيدوجلايكان', 'اللجنين'],
+                answer: 2,
+                exp: 'تتميز البكتيريا الحقيقية بوجود مادة البيبتيدوجلايكان في جدارها الخلوي، وهي لا توجد في جدر البدائيات.'
+              },
+              {
+                lesson: 'البكتيريا',
+                q: 'تتكاثر معظم البكتيريا لاجنسياً بطريقة:',
+                options: ['الانقسام الثنائي', 'التبرعم', 'التجدد', 'الأبواغ السوطية'],
+                answer: 0,
+                exp: 'تتكاثر البكتيريا عادةً بالانقسام الثنائي حيث تتضاعف المادة الوراثية وتنقسم الخلية إلى خليتين متماثلتين.'
+              },
+              {
+                lesson: 'البكتيريا',
+                q: 'التركيب البكتيري الذي يساعدها على الالتصاق بالأسطح وبالخلايا المضيفة هو:',
+                options: ['المحفظة والأهداب / الشعيرات', 'السوط فقط', 'الرايبوسوم', 'الكروموسوم الحلقي'],
+                answer: 0,
+                exp: 'تساعد المحفظة والشعيرات البكتيرية على الالتصاق بالأسطح وحماية الخلية من الجفاف أو البلعمة.'
+              },
+              {
+                lesson: 'البكتيريا',
+                q: 'البكتيريا التي تحصل على طاقتها من أكسدة مركبات غير عضوية مثل الكبريت أو الأمونيا تُعد:',
+                options: ['ذاتية التغذية كيميائياً', 'ذاتية التغذية ضوئياً', 'رمية غير ذاتية', 'متكافلة'],
+                answer: 0,
+                exp: 'ذاتية التغذية كيميائياً تحلل مركبات غير عضوية للحصول على الطاقة اللازمة لبناء الغذاء.'
+              },
+              {
+                lesson: 'البكتيريا',
+                q: 'تكون البكتيريا الداخلية (الأبواغ الداخلية) عند الظروف القاسية بهدف:',
+                options: ['زيادة سرعة الانقسام', 'حماية المادة الوراثية والبقاء حتى تتحسن الظروف', 'إنتاج الطاقة الضوئية', 'التكاثر الجنسي السريع'],
+                answer: 1,
+                exp: 'البوغ الداخلي تركيب وقائي مقاوم للحرارة والجفاف يحفظ المادة الوراثية للبكتيريا في الظروف غير الملائمة.'
+              },
+              {
+                lesson: 'البكتيريا',
+                q: 'تتبادل بعض البكتيريا المادة الوراثية مباشرة عبر تلامس خليتين فيما يُسمى بـ:',
+                options: ['الاقتران البكتيري', 'التبرعم', 'الانقسام المنصف', 'التحول الفيروسي'],
+                answer: 0,
+                exp: 'الاقتران عملية تنتقل فيها المادة الوراثية من خلية بكتيرية إلى أخرى عبر جسر اقتراني.'
+              },
+              {
+                lesson: 'الفيروسات والبريونات',
+                q: 'يُعد الفيروس غير خلوي لأنه:',
+                options: ['يفتقر إلى عضيات خلوية ولا يقوم بعمليات الأيض بمفرده', 'له نواة كبيرة وجدار سليلوزي', 'يتكاثر بالانقسام الثنائي في الهواء', 'يحتوي على ميتوكندريا'],
+                answer: 0,
+                exp: 'الفيروس جسيم غير حي بالمعنى الخلوي؛ فهو لا يملك عضيات أو أنظمة أيضية ويتكاثر داخل خلايا العائل فقط.'
+              },
+              {
+                lesson: 'الفيروسات والبريونات',
+                q: 'في الدورة الاندماجية (الكمونية) للفيروس، يندمج الحمض النووي الفيروسي مع DNA العائل ويُسمى:',
+                options: ['طليعة الفيروس (الطور المندمج)', 'المتحلل', 'البريون', 'الرايبوسوم'],
+                answer: 0,
+                exp: 'في الدورة الاندماجية يندمج DNA الفيروسي مع كروموسوم الخلية المضيفة مكوناً طليعة فيروس يتضاعف مع انقسامها.'
+              },
+              {
+                lesson: 'الفيروسات والبريونات',
+                q: 'البريونات عبارة عن جسيمات بروتينية معدية تسبب أمراضاً تصيب:',
+                options: ['الجهاز العصبي والدماغ', 'الجهاز الهضمي فقط', 'الأوراق النباتية', 'الجلد الخارجي'],
+                answer: 0,
+                exp: 'البريونات بروتينات تسبب تلفاً في أنسجة الدماغ والجهاز العصبي مثل مرض جنون البقر.'
+              },
+              {
+                lesson: 'الفيروسات والبريونات',
+                q: 'أي مما يلي يُعد من مكونات الفيروس الأساسية؟',
+                options: ['مادة وراثية (DNA أو RNA) ومحفظة بروتينية', 'غشاء نووي وميتوكندريا', 'جدار خلوي من السليلوز', 'فجوة عصارية كبيرة'],
+                answer: 0,
+                exp: 'يتكون الفيروس أساساً من حمض نووي (DNA أو RNA) محاط بمحفظة بروتينية.'
+              },
+              {
+                lesson: 'الفيروسات والبريونات',
+                q: 'تُستخدم المضادات الحيوية لعلاج العدوى البكتيرية ولا تؤثر في الفيروسات لأن الفيروسات:',
+                options: ['ليس لها جدار خلوي أو عمليات أيض خلوية تستهدفها المضادات الحيوية', 'لها غلاف من الكايتين', 'تعيش خارج الجسم دائماً', 'تتغذى على السليلوز'],
+                answer: 0,
+                exp: 'تستهدف المضادات الحيوية عمليات حيوية أو جدراناً في البكتيريا لا توجد في الفيروسات.'
+              }
+            ]
+          },
+          {
+            id: 'b1_c4',
+            title: 'الفصل 4: الطلائعيات',
+            lessons: ['مدخل إلى الطلائعيات', 'تنوع الطلائعيات'],
+            questions: [
+              {
+                lesson: 'تنوع الطلائعيات',
+                q: 'أي الطلائعيات التالية يسبب مرض الملاريا للإنسان وتنتقله أنثى بعوضة الأنوفيلس؟',
+                options: ['التريبانوسوما', 'البلازموديوم (المتصورات)', 'البراميسيوم', 'الأميبا'],
+                answer: 1,
+                exp: 'البلازموديوم من اللبيات (الطلائعيات البوغية) وهو المسبب لمرض الملاريا وتنقله أنثى بعوضة الأنوفيلس.'
+              },
+              {
+                lesson: 'مدخل إلى الطلائعيات',
+                q: 'تُعد الطحالب الحمراء قادرة على العيش في المياه العميقة أكثر من غيرها من الطحالب لاحتوائها على صبغة:',
+                options: ['الكلوروفيل أ', 'الفيكوبيلين (الممتصة للضوء الأزرق والأخضر)', 'الكاروتين', 'الزانثوفيل'],
+                answer: 1,
+                exp: 'تمتص صبغات الفيكوبيلين في الطحالب الحمراء الضوء الأزرق والأخضر الذي ينفذ إلى أعماق كبيرة تحت الماء.'
+              },
+              {
+                lesson: 'مدخل إلى الطلائعيات',
+                q: 'تُعد الطلائعيات مجموعة متنوعة لأنها تُصنف غالباً بحسب:',
+                options: ['طريقة حصولها على الغذاء (شبيهة بالحيوانات، بالنباتات، بالفطريات)', 'لونها الأخضر فقط', 'حجمها الكبير', 'عدم وجود نواة فيها'],
+                answer: 0,
+                exp: 'تصنف الطلائعيات تقليدياً إلى طلائعيات شبيهة بالحيوانات، وشبيهة بالنباتات، وشبيهة بالفطريات وفق طريقة التغذية.'
+              },
+              {
+                lesson: 'مدخل إلى الطلائعيات',
+                q: 'التركيب الذي يضخ الماء الزائد خارج خلايا الطلائعيات العذبة للحفاظ على الاتزان المائي هو:',
+                options: ['الفجوة المنقبضة', 'البلاستيدة الخضراء', 'النواة الكبيرة', 'الجدار الكايتيني'],
+                answer: 0,
+                exp: 'تجمع الفجوة المنقبضة الماء الزائد الداخل بالخاصية الأسموزية وتطرده خارج الخلية كي لا تنفجر.'
+              },
+              {
+                lesson: 'مدخل إلى الطلائعيات',
+                q: 'تُعد الطحالب الشبيهة بالنباتات منتجة رئيسية للأكسجين في الأنظمة البيئية المائية لأنها تقوم بـ:',
+                options: ['عملية البناء الضوئي', 'التحلل الرمي', 'التطفل الداخلي', 'التنفس اللاهوائي فقط'],
+                answer: 0,
+                exp: 'تحتوي الطحالب على الكلوروفيل وتقوم بالبناء الضوئي فتنتج جزءاً كبيراً من الأكسجين والغذاء في الماء.'
+              },
+              {
+                lesson: 'مدخل إلى الطلائعيات',
+                q: 'تتحرك الهدبيات مثل البراميسيوم باستخدام:',
+                options: ['الأهداب', 'الأقدام الكاذبة', 'الأسواط فقط', 'الانزلاق دون زوائد'],
+                answer: 0,
+                exp: 'تغطي الأهداب سطح البراميسيوم وتتحرك بتناسق لدفعه في الماء وجمع الغذاء.'
+              },
+              {
+                lesson: 'مدخل إلى الطلائعيات',
+                q: 'تتكاثر معظم الطلائعيات لاجنسياً عن طريق:',
+                options: ['الانقسام المتساوي', 'الأزهار والمخاريط', 'الاقتران الزهري فقط', 'التبرعم الخشبي'],
+                answer: 0,
+                exp: 'تتكاثر الطلائعيات لاجنسياً غالباً بالانقسام المتساوي، وبعضها يمر بدورات تتضمن تكاثراً جنسياً أو اقتراناً.'
+              },
+              {
+                lesson: 'تنوع الطلائعيات',
+                q: 'تستخدم الأميبا في حركتها والتهام غذائها:',
+                options: ['الأقدام الكاذبة', 'الأهداب', 'الأسواط', 'القواقع الكلسية'],
+                answer: 0,
+                exp: 'الأقدام الكاذبة امتدادات مؤقتة للسيتوبلازم تستخدمها اللحميات مثل الأميبا للحركة والإحاطة بالغذاء.'
+              },
+              {
+                lesson: 'تنوع الطلائعيات',
+                q: 'يسبب مرض النوم الأفريقي طفيلي سوطي يُسمى:',
+                options: ['التريبانوسوما', 'البلازموديوم', 'اليوجلينا', 'الدياتوم'],
+                answer: 0,
+                exp: 'تنتقل التريبانوسوما بواسطة ذبابة التسي تسي وتسبب مرض النوم الأفريقي.'
+              },
+              {
+                lesson: 'تنوع الطلائعيات',
+                q: 'تتميز الدياتومات بوجود جدار خلوي مكون من:',
+                options: ['السيليكا', 'الكايتين', 'البيبتيدوجلايكان', 'الكلوروفيل'],
+                answer: 0,
+                exp: 'تحتوي الدياتومات على جدار مزدوج من السيليكا بأشكال هندسية دقيقة وتخزن طعامها على هيئة زيوت.'
+              },
+              {
+                lesson: 'تنوع الطلائعيات',
+                q: 'تُعد اليوجلينا فريدة لأنها:',
+                options: ['تجمع صفات نباتية (البناء الضوئي) وحيوانية (الحركة والافتراس عند غياب الضوء)', 'فطر رمي متحلل', 'بدائية النوى بلا نواة', 'تعيش في الأمعاء فقط'],
+                answer: 0,
+                exp: 'تمتلك اليوجلينا بلاستيدات خضراء للبناء الضوئي وتتحرك بسوط ويمكنها التغذية غير الذاتية في الظلام.'
+              },
+              {
+                lesson: 'تنوع الطلائعيات',
+                q: 'الفطريات العفن المائي تُعد من الطلائعيات الشبيهة بالفطريات وتمتاز بأن جدارها الخلوي يتكون غالباً من:',
+                options: ['السليلوز (أو مركبات غير الكايتين في الفطريات الحقيقية)', 'البيبتيدوجلايكان', 'السيليكا النقية', 'الكالسيوم فقط'],
+                answer: 0,
+                exp: 'تختلف الفطريات المائية عن الفطريات الحقيقية في صفات مثل تركيب الجدار الخلوي والسوط في بعض أطوارها.'
+              }
+            ]
+          },
+          {
+            id: 'b1_c5',
+            title: 'الفصل 5: الفطريات',
+            lessons: ['مدخل إلى الفطريات', 'تنوع الفطريات وبيئتها'],
+            questions: [
+              {
+                lesson: 'تنوع الفطريات وبيئتها',
+                q: 'العلاقة التكافلية بين الفطريات وجذور النباتات التي تزيد مساحة امتصاص الماء والأملاح للنبات تُسمى:',
+                options: ['الأشنات', 'الفطريات الجذرية (المايكورايزا)', 'التطفل الإجباري', 'التكافل البكتيري'],
+                answer: 1,
+                exp: 'الفطريات الجذرية علاقة تكافلية بين فطر وجذر نبات؛ يزود الفطر النبات بالماء والمعادن ويزود النبات الفطر بالغذاء العضوي.'
+              },
+              {
+                lesson: 'مدخل إلى الفطريات',
+                q: 'تُصنف الفطريات اللزجة المختلطة والفطريات الاقترانية والفطريات الكيسية والدعامية بناءً على:',
+                options: ['لون الغزل الفطري', 'تركيبها التكاثري (نوع الأبواغ وتراكيبها)', 'طريقة حصولها على الغذاء', 'وجود الكايتين'],
+                answer: 1,
+                exp: 'يعتمد تصنيف شعب الفطريات في المنهج على تركيبها التكاثري وشكل الأبواغ والتراكيب المكونة لها.'
+              },
+              {
+                lesson: 'مدخل إلى الفطريات',
+                q: 'تتغذى الفطريات غالباً عن طريق:',
+                options: ['إفراز إنزيمات هاضمة خارج خلاياها ثم امتصاص الغذاء المهضوم', 'ابتلاع الفرائس بالأقدام الكاذبة', 'البناء الضوئي بالكلوروفيل', 'البلعمة الدموية'],
+                answer: 0,
+                exp: 'تفرز الفطريات إنزيمات تحلل المواد العضوية خارجياً ثم تمتص الجزيئات البسيطة عبر جدرها وأغشيتها.'
+              },
+              {
+                lesson: 'مدخل إلى الفطريات',
+                q: 'يتكون الجدار الخلوي في الفطريات من مادة:',
+                options: ['الكايتين', 'السليلوز فقط', 'البيبتيدوجلايكان', 'النشا'],
+                answer: 0,
+                exp: 'الكايتين عديد تسكر قوي يمنح الجدار الخلوي للفطريات صلابة ومرونة.'
+              },
+              {
+                lesson: 'مدخل إلى الفطريات',
+                q: 'تُسمى الخيوط الفطرية الدقيقة التي تتفرع لتكون شبكة تُعرف بالغزل الفطري بـ:',
+                options: ['الخيوط الفطرية (الهيفات)', 'الجذور الوعائية', 'الأوعية الخشبية', 'الثغور'],
+                answer: 0,
+                exp: 'تتكون الفطريات عديدة الخلايا من خيوط رفيعة تُسمى هيفات تتشابك لتشكل الغزل الفطري.'
+              },
+              {
+                lesson: 'مدخل إلى الفطريات',
+                q: 'الحواجز الخلوية في بعض الفطريات تحتوي على ثقوب تسمح بمرور:',
+                options: ['السيتوبلازم والغذاء والعضيات بين الخلايا', 'الهواء الجاف فقط', 'الأشعة فوق البنفسجية', 'الكلوروفيل'],
+                answer: 0,
+                exp: 'تسمح الثقوب في الجدر الحاجزة بانتقال المواد الغذائية والسيتوبلازم عبر الخيوط الفطرية.'
+              },
+              {
+                lesson: 'مدخل إلى الفطريات',
+                q: 'التركيب الذي ينتج الأبواغ في الفطريات يُسمى:',
+                options: ['الجسم الثمري (التركيب التكاثري)', 'الجذر الهوائي', 'الورقة الكأسية', 'النسيج الوعائي'],
+                answer: 0,
+                exp: 'يُعد الجسم الثمري التركيب التكاثري الذي يحمل وينشر الأبواغ الفطرية.'
+              },
+              {
+                lesson: 'تنوع الفطريات وبيئتها',
+                q: 'الأشنات هي علاقة تكافلية بين فطر و:',
+                options: ['طحلب أو بكتيريا خضراء مزرقة', 'دودة شريطية', 'أسماك بحرية', 'حشرات مفترسة'],
+                answer: 0,
+                exp: 'في الأشنات يزود الطحلب أو البكتيريا الخضراء المزرقة الفطر بالغذاء، ويوفر الفطر الحماية والرطوبة والأملاح.'
+              },
+              {
+                lesson: 'تنوع الفطريات وبيئتها',
+                q: 'أي الفطريات التالية يُعد من الفطريات الكيسية ويُستخدم في الخبز والأبحاث الوراثية؟',
+                options: ['الخميرة', 'عيش الغراب (المشروم)', 'عفن الخبز الأسود', 'فطر الكيتريد'],
+                answer: 0,
+                exp: 'خميرة الخبز من الفطريات الكيسية وحيدة الخلية وتقوم بالتخمر لإنتاج ثاني أكسيد الكربون.'
+              },
+              {
+                lesson: 'تنوع الفطريات وبيئتها',
+                q: 'تُعد الفطريات المحللة للرمم مهمة في النظام البيئي لأنها:',
+                options: ['تعيد تدوير العناصر الغذائية إلى التربة بتحليل المواد العضوية الميتة', 'تمنع تحلل النباتات الميتة', 'تستهلك الأكسجين دون إنتاج أي فائدة', 'توقف نمو الجذور'],
+                answer: 0,
+                exp: 'تقوم الفطريات الرمية بتفكيك بقايا المخلوقات الميتة وإطلاق العناصر المعدنية لتستفيد منها النباتات.'
+              },
+              {
+                lesson: 'تنوع الفطريات وبيئتها',
+                q: 'ينتمي فطر عيش الغراب (المشروم) المألوف إلى الفطريات:',
+                options: ['الدعامية', 'الاقترانية', 'اللزجة المختلطة', 'الناقصية سابقاً'],
+                answer: 0,
+                exp: 'ينتمي المشروم إلى الفطريات الدعامية التي تنتج أبواغاً دعامية على تراكيب تشبه الصولجان.'
+              },
+              {
+                lesson: 'تنوع الفطريات وبيئتها',
+                q: 'يمكن الاستدلال على نقاء الهواء وجودة البيئة من خلال حساسيتها العالية لدى:',
+                options: ['الأشنات', 'البكتيريا اللاهوائية', 'الديدان الأسطوانية', 'الأسماك الغضروفية'],
+                answer: 0,
+                exp: 'الأشنات حساسة جداً لملوثات الهواء مثل ثاني أكسيد الكبريت لذلك تُعد مؤشراً حيوياً لجودة الهواء.'
+              }
+            ]
+          },
+          {
+            id: 'b1_c6',
+            title: 'الفصل 6: مدخل إلى الحيوانات',
+            lessons: ['خصائص الحيوانات', 'مستويات بناء جسم الحيوان'],
+            questions: [
+              {
+                lesson: 'مستويات بناء جسم الحيوان',
+                q: 'الطبقة الجنينية التي يتكون منها الجهاز العصبي وجلد الحيوان في الفقاريات هي:',
+                svg: `<svg width="250" height="130" viewBox="0 0 250 130" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M125,20 A45,45 0 1,1 95,98 Q125,75 155,98 A45,45 0 0,1 125,20" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>
+                  <text x="125" y="120" font-size="11" fill="#0c2340" text-anchor="middle" font-family="Cairo">الجاسترولا والطبقات الجنينية</text>
+                </svg>`,
+                caption: 'مراحل التكوين الجنيني',
+                options: ['الطبقة الخارجية (الإكتوديرم)', 'الطبقة الوسطى (الميزوديرم)', 'الطبقة الداخلية (الإندوديرم)', 'التجويف الجسمي'],
+                answer: 0,
+                exp: 'تتكون الأنسجة العصبية والجلد من الطبقة الخارجية (الإكتوديرم)، بينما تتكون العضلات والهيكل من الوسطى، وبطانة القناة الهضمية من الداخلية.'
+              },
+              {
+                lesson: 'خصائص الحيوانات',
+                q: 'تتميز الإسفنجيات بأنها حيوانات:',
+                options: ['لها تناظر شعاعي وأنسجة متخصصة', 'عديمة التناظر ولا تمتلك أنسجة حقيقية', 'ثانوية الفم ذات تجويف جسمي حقيقي', 'لها حبل ظهري في الطور اليرقي'],
+                answer: 1,
+                exp: 'الإسفنجيات أبسط الحيوانات؛ فهي عديمة التناظر ولا تملك أنسجة متخصصة أو أعضاء.'
+              },
+              {
+                lesson: 'خصائص الحيوانات',
+                q: 'جميع الحيوانات مخلوقات:',
+                options: ['عديدة الخلايا حقيقية النوى غير ذاتية التغذية', 'وحيدة الخلية بدائية النوى', 'ذاتية التغذية بالبناء الضوئي', 'لها جدر خلوية سليلوزية'],
+                answer: 0,
+                exp: 'الحيوانات حقيقية النوى متعددة الخلايا تفتقر إلى الجدار الخلوي وتعتمد على التغذية غير الذاتية.'
+              },
+              {
+                lesson: 'خصائص الحيوانات',
+                q: 'تتميز الخلايا الحيوانية بوجود نسيجين متخصصين يميزان الحيوانات عن غيرها وهما:',
+                options: ['النسيج العضلي والنسيج العصبي', 'النسيج الخشبي واللحاء', 'البشرة الكايتينية فقط', 'النسيج الكلوروفيلي'],
+                answer: 0,
+                exp: 'تتميز الحيوانات بوجود أنسجة عضلية للحركة وأنسجة عصبية لنقل الإشارات والاستجابة.'
+              },
+              {
+                lesson: 'خصائص الحيوانات',
+                q: 'تُعد معظم الحيوانات ثنائية المجموعة الكروموسومية (2n) وتنتج أمشاجاً أحادية (1n) عن طريق:',
+                options: ['الانقسام المنصف', 'الانقسام الثنائي', 'التبرعم الخلوي', 'التخمر'],
+                answer: 0,
+                exp: 'ينتج الانقسام المنصف أمشاجاً (حيوانات منوية وبويضات) تحتوي على نصف العدد الكروموسومي (1n).'
+              },
+              {
+                lesson: 'خصائص الحيوانات',
+                q: 'الحيوانات التي تبقى في مكانها مثبتة على سطح ولا تنتقل من مكان لآخر تُسمى:',
+                options: ['جالسة', 'مفترسة سريعة', 'مهاجرة', 'طائرة'],
+                answer: 0,
+                exp: 'الحيوانات الجالسة مثل الإسفنج والمرجان تبقى مثبتة على سطح في مرحلة البلوغ.'
+              },
+              {
+                lesson: 'خصائص الحيوانات',
+                q: 'الحيوانات التي تمتلك عموداً فقارياً تُسمى:',
+                options: ['الفقاريات', 'اللافقاريات', 'الرخويات', 'الجوفمعويات'],
+                answer: 0,
+                exp: 'الفقاريات هي الحيوانات التي تمتلك عموداً فقارياً يحل محل الحبل الظهري أو يحيط به في معظمها.'
+              },
+              {
+                lesson: 'مستويات بناء جسم الحيوان',
+                q: 'الحيوان الذي يمكن تقسيمه إلى نصفين متماثلين عبر مستوى واحد يمر بمحوره الطولي يمتلك:',
+                options: ['تناظراً جانبياً', 'تناظراً شعاعياً', 'عدم تناظر', 'تناظراً كروياً دائماً'],
+                answer: 0,
+                exp: 'التناظر الجانبي يعني وجود نصفين متماثلين (أيمن وأيسر) عند تقسيم الحيوان عبر مستوى واحد طولي.'
+              },
+              {
+                lesson: 'مستويات بناء جسم الحيوان',
+                q: 'الحيوانات التي تملك تجويفاً جسمياً مبطناً كلياً بالميزوديرم تُسمى:',
+                options: ['حقيقية التجويف الجسمي', 'عديمة التجويف الجسمي', 'كاذبة التجويف الجسمي', 'عديمة الأنسجة'],
+                answer: 0,
+                exp: 'التجويف الجسمي الحقيقي يكون محاطاً بالكامل بطبقة الميزوديرم (الطبقة الوسطى).'
+              },
+              {
+                lesson: 'مستويات بناء جسم الحيوان',
+                q: 'في الحيوانات بدائية الفم، تتكون فتحة الفم من فتحة الجاسترولا:',
+                options: ['أولاً بينما تتكون فتحة الشرج لاحقاً أو من فتحة أخرى', 'ثانياً بعد الشرج', 'دون تكوين قناة هضمية', 'في الطور اليرقي فقط'],
+                answer: 0,
+                exp: 'في بدائيات الفم تتكون فتحة الفم أولاً من فتحة الجاسترولا، بعكس ثانويات الفم التي يتكون فيها الشرج أولاً.'
+              },
+              {
+                lesson: 'مستويات بناء جسم الحيوان',
+                q: 'تتكون بطانة القناة الهضمية والأعضاء المرتبطة بها في الحيوانات من الطبقة الجنينية:',
+                options: ['الداخلية (الإندوديرم)', 'الخارجية (الإكتوديرم)', 'الوسطى فقط', 'القشرية الخارجية'],
+                answer: 0,
+                exp: 'الطبقة الداخلية (الإندوديرم) تكون بطانة القناة الهضمية وبعض الغدد الملحقة بها.'
+              },
+              {
+                lesson: 'مستويات بناء جسم الحيوان',
+                q: 'تتميز الحيوانات ذات التناظر الجانبي غالباً بوجود:',
+                options: ['تجمع عصبي وحسي في المقدمة (الرأسية)', 'غياب الجهاز العصبي', 'تناظر شعاعي حول محور مركزي', 'عدم وجود طبقات جنينية'],
+                answer: 0,
+                exp: 'يرتبط التناظر الجانبي عادةً بظاهرة الرأسية حيث تتجمع الأعضاء الحسية والعصبية في مقدمة الجسم.'
+              }
+            ]
+          },
+          {
+            id: 'b1_c7',
+            title: 'الفصل 7: الديدان والرخويات',
+            lessons: ['الديدان المفلطحة والأسطوانية', 'الرخويات والديدان الحلقية'],
+            questions: [
+              {
+                lesson: 'الديدان المفلطحة والأسطوانية',
+                q: 'أي الديدان التالية تمتلك قناة هضمية بفتحتين (فم وشرج) وتجويفاً جسمياً كاذباً؟',
+                options: ['البلاناريا', 'الدودة الشريطية', 'الدودة الأسطوانية (الأسكارس)', 'دودة الأرض'],
+                answer: 2,
+                exp: 'الديدان الأسطوانية أول مجموعة تمتلك جهازاً هضمياً ذا فتحتين (فم وشرج) وتجويفاً جسمياً كاذباً.'
+              },
+              {
+                lesson: 'الرخويات والديدان الحلقية',
+                q: 'العضو الذي يشبه اللسان ويحتوي على صفوف من الأسنان الصغيرة لكشط الغذاء في معظم الرخويات هو:',
+                options: ['العباءة', 'الطاحنة', 'القدم العضلية', 'النفريديا'],
+                answer: 1,
+                exp: 'الطاحنة تركيب يشبه اللسان يحمل صفوفاً من الأسنان يستخدمه الرخوي في كشط الطحالب أو تفتيت الغذاء.'
+              },
+              {
+                lesson: 'الديدان المفلطحة والأسطوانية',
+                q: 'تتميز الديدان المفلطحة بأن جسمها:',
+                options: ['رقيق ومفلطح وعديم التجويف الجسمي', 'أسطواني ومقسم إلى حلقات', 'محاط بصدفة كلسية', 'له أرجل مفصلية'],
+                answer: 0,
+                exp: 'الديدان المفلطحة مثل البلاناريا والدودة الشريطية أجسامها مفلطحة وهي عديمة التجويف الجسمي.'
+              },
+              {
+                lesson: 'الديدان المفلطحة والأسطوانية',
+                q: 'تفتقر الدودة الشريطية البالغة إلى جهاز هضمي لأنها:',
+                options: ['تمتص الغذاء المهضوم جاهزاً من أمعاء العائل عبر جدار جسمها', 'تصطاد الفرائس باللوامس', 'تقوم بالبناء الضوئي', 'تتغذى على الصخور'],
+                answer: 0,
+                exp: 'تعيش الدودة الشريطية متطفلة في أمعاء العائل وتمتص الغذاء المهضوم مباشرة من خلال جلدها.'
+              },
+              {
+                lesson: 'الديدان المفلطحة والأسطوانية',
+                q: 'تستخدم البلاناريا خلايا لهبية للتخلص من:',
+                options: ['الفضلات الخلوية وتنظيم الماء', 'الأكسجين الزائد', 'الغذاء غير المهضوم', 'حبوب اللقاح'],
+                answer: 0,
+                exp: 'الخلايا اللهبية شبكة من الأنابيب والخلايا المهدبة تعمل على الإخراج وتنظيم الاتزان المائي في الديدان المفلطحة.'
+              },
+              {
+                lesson: 'الديدان المفلطحة والأسطوانية',
+                q: 'تُعد دودة الإسكارس ودودة الخطاف من:',
+                options: ['الديدان الأسطوانية', 'الديدان المفلطحة', 'الديدان الحلقية', 'الرخويات'],
+                answer: 0,
+                exp: 'الإسكارس والديدان الخطافية والديدان الدبوسية من الديدان الأسطوانية المتطفلة أو الحرة.'
+              },
+              {
+                lesson: 'الديدان المفلطحة والأسطوانية',
+                q: 'تصاب الإنسان بدودة الخطاف غالباً عند:',
+                options: ['المشي حافي القدمين على تربة ملوثة بيرقاتها', 'شرب ماء نقي مغلي', 'تناول فاكهة مغسولة جيداً', 'تنفس هواء جاف'],
+                answer: 0,
+                exp: 'تخترق يرقات الديدان الخطافية الجلد عادةً عند المشي حافي القدمين في تربة ملوثة.'
+              },
+              {
+                lesson: 'الرخويات والديدان الحلقية',
+                q: 'تتكون أجسام الرخويات عموماً من ثلاث مناطق رئيسية هي:',
+                options: ['القدم العضلية، والكتلة الحشوية، والعباءة', 'الرأس، والصدر، والبطن', 'الذراع، والقرص، والقدم الأنبوبية', 'الخطاف، والعنق، والقطع'],
+                answer: 0,
+                exp: 'تتميز الرخويات بقدم عضلية للحركة، وكتلة حشوية للأعضاء الداخلية، وعباءة تفرز الصدفة في معظمها.'
+              },
+              {
+                lesson: 'الرخويات والديدان الحلقية',
+                q: 'أي الرخويات التالية تُعد من رأسيات الأرجل وتتميز بجهاز عصبي متطور وعين تشبه عين الفقاريات؟',
+                options: ['الأخطبوط (والحبار)', 'المحار', 'الحلزون البري', 'البطلينوس'],
+                answer: 0,
+                exp: 'الأخطبوط والحبار من رأسيات الأرجل ولها جهاز عصبي معقد وعيون متطورة وقدرة عالية على التعلم.'
+              },
+              {
+                lesson: 'الرخويات والديدان الحلقية',
+                q: 'تتميز الديدان الحلقية مثل دودة الأرض بأن جسمها:',
+                options: ['مقسم إلى حلقات متشابهة وله تجويف جسمي حقيقي', 'غير مقسم وعديم التجويف', 'مغطى بهيكل خارجي كايتيني', 'له تناظر شعاعي'],
+                answer: 0,
+                exp: 'تقسيم الجسم إلى حلقات في الديدان الحلقية يسهل الحركة وتخصص الأعضاء، ولها تجويف جسمي حقيقي.'
+              },
+              {
+                lesson: 'الرخويات والديدان الحلقية',
+                q: 'تستخدم دودة الأرض في حركتها في التربة:',
+                options: ['الأشواك والعضلات الدائرية والطولية', 'الأجنحة الغشائية', 'الزعانف الصدرية', 'الأقدام الكاذبة'],
+                answer: 0,
+                exp: 'تتحرك دودة الأرض بالتناوب بين انقباض العضلات الدائرية والطولية وتثبيت جسمها بالأشواك.'
+              },
+              {
+                lesson: 'الرخويات والديدان الحلقية',
+                q: 'تُعد العلق الطبي من الديدان الحلقية وتفرز مادة تمنع:',
+                options: ['تخثر الدم أثناء التغذية', 'انقباض القلب', 'إنتاج الأنسولين', 'عمل الكلى'],
+                answer: 0,
+                exp: 'يفرز العلق مادة مضادة لتخثر الدم تبقيه سائلاً أثناء امتصاصه.'
+              }
+            ]
+          },
+          {
+            id: 'b1_c8',
+            title: 'الفصل 8: المفصليات وشوكيات الجلد',
+            lessons: ['المفصليات', 'شوكيات الجلد'],
+            questions: [
+              {
+                lesson: 'المفصليات',
+                q: 'تتنفس معظم الحشرات الأرضية عبر شبكة من الأنابيب المتفرعة التي تفتح على السطح الخارجي وتُسمى:',
+                options: ['الخياشيم الكتابية', 'القصيبات الهوائية', 'الرئات الكتابية', 'الجلد الرطب'],
+                answer: 1,
+                exp: 'تتبادل الحشرات الغازات عبر القصيبات الهوائية التي تنقل الأكسجين مباشرة إلى أنسجة الجسم دون الاعتماد على الدم.'
+              },
+              {
+                lesson: 'شوكيات الجلد',
+                q: 'تُعد شوكيات الجلد أقرب إلى الحبليات منها إلى بقية اللافقاريات لأنها:',
+                options: ['لها هيكل خارجي كايتيني', 'ثانوية الفم في التكوين الجنيني', 'تتنفس بالقصيبات الهوائية', 'عديمة التناظر'],
+                answer: 1,
+                exp: 'تشترك شوكيات الجلد والحبليات في كونهما من ثانويات الفم حيث تتكون فتحة الشرج من فتحة الجاسترولا أولاً.'
+              },
+              {
+                lesson: 'المفصليات',
+                q: 'يتكون الهيكل الخارجي للمفصليات من مادة:',
+                options: ['الكايتين', 'السليلوز', 'كربونات الكالسيوم فقط', 'الكيراتين النباتي'],
+                answer: 0,
+                exp: 'الكايتين مادة صلبة ومرنة تكوّن الهيكل الخارجي للمفصليات وتوفر الحماية وتمنع فقد الماء.'
+              },
+              {
+                lesson: 'المفصليات',
+                q: 'عملية تخلص المفصليات من هيكلها الخارجي القديم وتكوين هيكل جديد أكبر تسمح لها بـ:',
+                options: ['النمو وزيادة الحجم', 'الطيران لمسافات بعيدة فقط', 'تغيير لون عيونها', 'إنتاج اللؤلؤ'],
+                answer: 0,
+                exp: 'لأن الهيكل الخارجي لا ينمو مع الحيوان، يقوم المفصلي بالانسلاخ ليتاح له النمو.'
+              },
+              {
+                lesson: 'المفصليات',
+                q: 'تتميز الحشرات البالغة بأن جسمها مقسم إلى ثلاث مناطق هي:',
+                options: ['الرأس والصدر والبطن', 'الرأس والجذع فقط', 'القدم والعباءة والكتلة', 'الدرع والذيل فقط'],
+                answer: 0,
+                exp: 'يتكون جسم الحشرة من رأس وصدر وبطن، ولها ستة أرجل مفصلية متصلة بالصدر.'
+              },
+              {
+                lesson: 'المفصليات',
+                q: 'تنتمي العناكب والقراد والعقارب إلى طائفة:',
+                options: ['العنكبيات', 'القشريات', 'الحشرات', 'ذوات المئة قدم'],
+                answer: 0,
+                exp: 'تضم العنكبيات العناكب والقراد والحلم والعقارب، ولها ثمانية أرجل وجسم مقسم إلى رأس صدر وبطن.'
+              },
+              {
+                lesson: 'المفصليات',
+                q: 'تمتلك معظم المفصليات جهاز دوران:',
+                options: ['مفتوحاً حيث يضخ القلب الدم إلى تجاويف الجسم مباشرة', 'مغلقاً بالكامل في أوعية دموية فقط', 'خالياً من القلب تماماً', 'يعتمد على الانتشار فقط'],
+                answer: 0,
+                exp: 'معظم المفصليات لها جهاز دوران مفتوح يصب فيه الدم في تجاويف الجسم قبل عودته إلى القلب.'
+              },
+              {
+                lesson: 'شوكيات الجلد',
+                q: 'تتحرك شوكيات الجلد مثل نجم البحر وتجمع غذاءها باستخدام:',
+                options: ['الجهاز الوعائي المائي والأقدام الأنبوبية', 'القصيبات الهوائية', 'الأهداب الخارجية فقط', 'الخيوط الحريرية'],
+                answer: 0,
+                exp: 'الجهاز الوعائي المائي نظام قنوات مملوءة بالماء ينتهي بأقدام أنبوبية تعمل كمحركات وممصات.'
+              },
+              {
+                lesson: 'شوكيات الجلد',
+                q: 'تمتلك شوكيات الجلد البالغة تناظراً:',
+                options: ['شعاعياً خماسياً غالباً', 'جانبياً دائماً كالثدييات', 'عديم التناظر كالإسفنج', 'ثنائياً فقط'],
+                answer: 0,
+                exp: 'تتميز شوكيات الجلد البالغة بتناظر شعاعي غالباً خماسي الأجزاء، بينما تكون يرقاتها ذات تناظر جانبي.'
+              },
+              {
+                lesson: 'شوكيات الجلد',
+                q: 'يتكون الهيكل الداخلي في شوكيات الجلد من صفائح كلسية تُسمى:',
+                options: ['عظيمات كلسية', 'غضاريف مرنة', 'كايتين خارجي', 'سيليكا'],
+                answer: 0,
+                exp: 'تحتوي شوكيات الجلد على هيكل داخلي مكون من عظيمات مصنوعة من كربونات الكالسيوم.'
+              },
+              {
+                lesson: 'شوكيات الجلد',
+                q: 'أي مما يلي يُعد من شوكيات الجلد؟',
+                options: ['قنفذ البحر وخيار البحر ونجم البحر', 'السلطعون والروبيان', 'الحبار والمحار', 'العلق والأسكارس'],
+                answer: 0,
+                exp: 'نجم البحر وقنفذ البحر وخيار البحر وزنابق البحر من شوكيات الجلد.'
+              },
+              {
+                lesson: 'شوكيات الجلد',
+                q: 'يستطيع نجم البحر عند فقدان ذراع له أن يعوضه عن طريق:',
+                options: ['التجدد', 'الانسلاخ', 'التبرعم', 'التخمر'],
+                answer: 0,
+                exp: 'تتمتع شوكيات الجلد بقدرة عالية على التجدد لتعويض الأجزاء المفقودة ما دامت متصلة بجزء من القرص المركزي.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'bio2_1',
+        num: '02',
+        title: 'أحياء 2-1',
+        desc: 'الأسماك والبرمائيات، الزواحف والطيور، الثدييات، وأجهزة جسم الإنسان (الهيكلي والعضلي والعصبي).',
+        chapters: [
+          {
+            id: 'b21_c1',
+            title: 'الفصل 1: الأسماك والبرمائيات',
+            lessons: ['الأسماك', 'البرمائيات'],
+            questions: [
+              {
+                lesson: 'الأسماك',
+                q: 'الجهاز الحسي الذي يمكّن الأسماك من اكتشاف الحركة والاهتزازات في الماء وتحديد موقع الفريسة هو:',
+                svg: `<svg width="240" height="120" viewBox="0 0 240 120" xmlns="http://www.w3.org/2000/svg">
+                  <ellipse cx="125" cy="60" rx="75" ry="30" fill="#e0f2fe" stroke="#0284c7" stroke-width="2.5"/>
+                  <polygon points="50,60 22,35 22,85" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+                  <line x1="65" y1="60" x2="180" y2="60" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="4,3"/>
+                  <text x="125" y="108" font-size="11" fill="#0c2340" text-anchor="middle" font-family="Cairo">جهاز الخط الجانبي</text>
+                </svg>`,
+                caption: 'الخط الجانبي في الأسماك',
+                options: ['مثانة العوم', 'جهاز الخط الجانبي', 'الغشاء الرامش', 'الكلية البدائية'],
+                answer: 1,
+                exp: 'جهاز الخط الجانبي يمتد على جانبي جسم السمكة ويستشعر تغيرات ضغط الماء واهتزازاته وحركة الأجسام المحيطة.'
+              },
+              {
+                lesson: 'البرمائيات',
+                q: 'الغشاء الشفاف الذي يغطي عين البرمائيات لحمايتها تحت الماء ولتبقي رطبة على اليابسة هو:',
+                options: ['الغشاء الطبلي', 'الغشاء الرامش', 'القرنية', 'القزحية'],
+                answer: 1,
+                exp: 'الغشاء الرامش جفن شفاف يتحرك فوق العين لحمايتها في الماء ومنع جفافها في الهواء.'
+              },
+              {
+                lesson: 'الأسماك',
+                q: 'تتنفس معظم الأسماك المائية عن طريق:',
+                options: ['الخياشيم', 'الرئتين الإسفنجيتين', 'القصيبات الهوائية', 'الجلد الجاف'],
+                answer: 0,
+                exp: 'تمر المياه فوق الخياشيم المزودة بشعيرات دموية كثيفة فيحدث تبادل الغازات بكفاءة.'
+              },
+              {
+                lesson: 'الأسماك',
+                q: 'تساعد مثانة العوم في كثير من الأسماك العظمية على:',
+                options: ['التحكم في عمق الغوص والطفو في الماء', 'إنتاج الصوت', 'هضم الدهون', 'إفراز السموم'],
+                answer: 0,
+                exp: 'تمتلئ مثانة العوم بالغازات أو تفرغ منها لتعديل كثافة السمكة والبقاء في العمق المناسب دون مجهود عضلي كبير.'
+              },
+              {
+                lesson: 'الأسماك',
+                q: 'تتميز الأسماك الغضروفية مثل القرش والشفنين بأن هيكلها الداخلي مكون من:',
+                options: ['الغضروف', 'العظام المتكلسة بالكامل', 'الكايتين', 'السيليكا'],
+                answer: 0,
+                exp: 'هيكل الأسماك الغضروفية غضروفي خفيف ومرن مدعوم أحياناً بأملاح الكالسيوم دون أن يصبح عظاماً حقيقية.'
+              },
+              {
+                lesson: 'الأسماك',
+                q: 'تتكون دورة الدم في الأسماك عادةً من:',
+                options: ['دورة دموية واحدة وقلب مكون من حجرتين (أذين وبطين)', 'دورتين دمويتين وقلب من أربع حجرات', 'ثلاث حجرات مع فصل كامل للدم', 'عدم وجود قلب'],
+                answer: 0,
+                exp: 'في الأسماك يضخ القلب الدم من البطين إلى الخياشيم ثم إلى بقية الجسم ثم يعود إلى الأذين في دورة واحدة.'
+              },
+              {
+                lesson: 'الأسماك',
+                q: 'تغطي أجسام معظم الأسماك قشور توفر:',
+                options: ['الحماية وتقليل الاحتكاك أثناء السباحة', 'تبادل الغازات في الهواء', 'تخزين الدهون فقط', 'إنتاج الحرارة الداخلية'],
+                answer: 0,
+                exp: 'القشور تحمي جلد السمكة وتجعل حركتها انسيابية في الماء.'
+              },
+              {
+                lesson: 'البرمائيات',
+                q: 'تستطيع البرمائيات البالغة تبادل الغازات عبر:',
+                options: ['الرئتين والجلد الرطب وفمها', 'الخياشيم فقط طوال حياتها', 'القصيبات الهوائية', 'الحراشف الكلسية'],
+                answer: 0,
+                exp: 'تتنفس البرمائيات البالغة بالرئتين وبواسطة جلدها الرطب الغني بالشعيرات الدموية.'
+              },
+              {
+                lesson: 'البرمائيات',
+                q: 'تمر الضفدع خلال حياتها بعملية تحول شكلي حيث تتحول يرقة تعيش في الماء وتتنفس بالخياشيم إلى:',
+                options: ['حيوان بالغ يتنفس بالرئتين والجلد وقادر على العيش قرب اليابسة', 'سمكة غضروفية', 'زاحفاً ذا قشور جافة', 'طائراً ذا ريش'],
+                answer: 0,
+                exp: 'التحول الشكلي في البرمائيات يغير التركيب والسلوك ليناسب الانتقال من الحياة المائية اليرقية إلى البرمائية.'
+              },
+              {
+                lesson: 'البرمائيات',
+                q: 'يحتاج جلد البرمائيات إلى البقاء رطباً لأنه:',
+                options: ['يشارك في تبادل الغازات ويساعد في تنظيم الماء', 'يحتوي على ريش عازل', 'مغطى بقشرة صلبة مقاومة للماء', 'يفرز الكايتين'],
+                answer: 0,
+                exp: 'جفاف جلد البرمائيات يعيق التنفس الجلدي ويعرضها لفقدان الماء سريعاً.'
+              },
+              {
+                lesson: 'البرمائيات',
+                q: 'يتكون قلب البرمائيات البالغة من:',
+                options: ['ثلاث حجرات (أذينان وبطين واحد)', 'حجرتين فقط', 'أربع حجرات مفصولة كلياً', 'حجرة واحدة'],
+                answer: 0,
+                exp: 'قلب البرمائيات مكون من أذينين وبطين واحد يحدث فيه بعض الاختلاط الجزئي للدم.'
+              },
+              {
+                lesson: 'البرمائيات',
+                q: 'أي مما يلي يُعد من البرمائيات؟',
+                options: ['السلمندر والضفدع والعلاجيم', 'السلحفاة والتمساح', 'القرش والسلمون', 'البطريق والحمام'],
+                answer: 0,
+                exp: 'الضفادع والعلاجيم والسلمندرات والبرمائيات عديمة الأرجل (السيسيليا) من البرمائيات.'
+              }
+            ]
+          },
+          {
+            id: 'b21_c2',
+            title: 'الفصل 2: الزواحف والطيور',
+            lessons: ['الزواحف', 'الطيور'],
+            questions: [
+              {
+                lesson: 'الطيور',
+                q: 'التركيب الموجود في الجهاز التنفسي للطيور والذي يضمن جريان الهواء في اتجاه واحد وتزويد الدم بالأكسجين بكفاءة عالية هو:',
+                options: ['الحجاب الحاجز', 'الأكياس الهوائية', 'القصيبات الهوائية', 'الخياشيم'],
+                answer: 1,
+                exp: 'تمتلك الطيور أكياساً هوائية أمامية وخلفية تجعل الهواء يمر في اتجاه واحد عبر الرئتين مع الشهيق والزفير.'
+              },
+              {
+                lesson: 'الزواحف',
+                q: 'تُعد الزواحف مخلوقات متغيرة درجة الحرارة، ولذلك تعتمد على:',
+                options: ['معدل الأيض الداخلي المرتفع فقط', 'سلوكها وبيئتها الخارجية لتنظيم حرارة جسمها', 'التنفس الجلدي المستمر', 'إفراز العرق بكثرة'],
+                answer: 1,
+                exp: 'الزواحف متغيرة درجة الحرارة فلا تنتج حرارة داخلية كافية، لذا تلجأ للتشمس لرفع حرارتها أو للاختباء في الظل لتبريدها.'
+              },
+              {
+                lesson: 'الزواحف',
+                q: 'تساعد البيضة الرهلية (الأمنيونية) الزواحف على التكاثر على اليابسة لأنها:',
+                options: ['تحمي الجنين وتمنع جفافه وتوفر له الغذاء والماء والفضلات في بيئة مغلقة', 'تحتاج إلى الماء الجاري لتفقس', 'تبقى داخل جسم الأم دون أغشية', 'تفتقر إلى المح'],
+                answer: 0,
+                exp: 'تحتوي البيضة الرهلية على أغشية جنينية ومح وقشرة تحفظ الرطوبة وتدعم الجنين على اليابسة.'
+              },
+              {
+                lesson: 'الزواحف',
+                q: 'يغطي جسم الزواحف جلد جاف وحراشف قرنية وظيفتها الرئيسية:',
+                options: ['منع فقدان الماء وحماية الجسم من الجفاف', 'التنفس الجلدي المباشر', 'امتصاص الأشعة فوق البنفسجية للهضم', 'تثبيت الفرائس'],
+                answer: 0,
+                exp: 'الحراشف القرنية والجلد الجاف يقللان فقد الماء في البيئات الجافة ويحافظان على رطوبة الزواحف.'
+              },
+              {
+                lesson: 'الزواحف',
+                q: 'تتخلص معظم الزواحف من الفضلات النيتروجينية على هيئة:',
+                options: ['حمض البوليك لتوفير الماء', 'أمونيا سائلة بكثرة', 'يوريا عالية التركيز فقط', 'غاز النيتروجين'],
+                answer: 0,
+                exp: 'إخراج الفضلات على شكل حمض البوليك شبه صلب يساعد الزواحف على الاحتفاظ بالماء في بيئات قد تكون شحيحة المياه.'
+              },
+              {
+                lesson: 'الزواحف',
+                q: 'تمتلك معظم الزواحف قلباً مكوناً من:',
+                options: ['ثلاث حجرات (أذينان وبطين به حاجز غير مكتمل، وفي التماسيح مكتمل)', 'حجرتين فقط', 'خمس حجرات', 'حجرة واحدة'],
+                answer: 0,
+                exp: 'لديها أذينان وبطين به حاجز جزئي يقلل اختلاط الدم، بينما تمتلك التماسيح فصلاً بطينياً كاملاً.'
+              },
+              {
+                lesson: 'الزواحف',
+                q: 'أي مما يلي يُعد من الزواحف؟',
+                options: ['الحرباء والثعبان والسلحفاة والتمساح', 'الضفدع والسلمندر', 'الكنغر والخلد', 'البلطي والهامور'],
+                answer: 0,
+                exp: 'الحرباوات والثعابين والسلاحف والتماسيح من طائفة الزواحف.'
+              },
+              {
+                lesson: 'الطيور',
+                q: 'يساعد الريش في الطيور على:',
+                options: ['الطيران والعزل الحراري وحماية الجسم', 'السباحة تحت الجليد فقط', 'البناء الضوئي', 'الالتصاق بالصخور'],
+                answer: 0,
+                exp: 'الريش خفيف ومرن ويوفر انسيابية للطيران كما يعزل الحرارة للمحافظة على درجة حرارة الجسم المرتفعة.'
+              },
+              {
+                lesson: 'الطيور',
+                q: 'تُعد الطيور من الحيوانات ثابتة درجة الحرارة لأنها:',
+                options: ['تولد حرارة داخلية عالية من الأيض وتحتفظ بها بالريش', 'تعتمد كلياً على حرارة الشمس الخارجية', 'تعيش في الماء البارد فقط', 'تتوقف عن التنفس ليلاً'],
+                answer: 0,
+                exp: 'تمتلك الطيور معدل أيض مرتفعاً وريشاً عازلاً يحافظ على ثبات درجة حرارتها.'
+              },
+              {
+                lesson: 'الطيور',
+                q: 'تتميز عظام الطيور بأنها:',
+                options: ['خفيفة ومجوفة أو ذات دعامات داخلية لتقليل الوزن أثناء الطيران', 'صلبة جداً وثقيلة كالرصاص', 'غضروفية بالكامل بلا كالسيوم', 'مفتوحة من الطرفين للهواء الخارجي'],
+                answer: 0,
+                exp: 'العظام المجوفة الخفيفة تقلل كتلة جسم الطائر وتسهل ارتفاعه وطيرانه.'
+              },
+              {
+                lesson: 'الطيور',
+                q: 'التركيب الذي يطحن الطعام في الجهاز الهضمي للطيور لعدم وجود أسنان هو:',
+                options: ['القانصة', 'الحوصلة', 'الحنجرة', 'الكلية'],
+                answer: 0,
+                exp: 'تخزن الحوصلة الطعام وتلينه، ثم تطحنه القانصة العضلية بمساعدة الحصى المبتلعة أحياناً.'
+              },
+              {
+                lesson: 'الطيور',
+                q: 'يتميز قلب الطيور بوجود:',
+                options: ['أربع حجرات (أذينان وبطينان) مع فصل كامل للدم المؤكسج عن غير المؤكسج', 'حجرتين فقط', 'ثلاث حجرات مع اختلاط كامل', 'بطين واحد مقسم جزئياً'],
+                answer: 0,
+                exp: 'القلب رباعي الحجرات يضمن وصول دم غني بالأكسجين بكفاءة عالية لدعم النشاط الأيضي العالي للطيور.'
+              }
+            ]
+          },
+          {
+            id: 'b21_c3',
+            title: 'الفصل 3: الثدييات',
+            lessons: ['خصائص الثدييات', 'تنوع الثدييات'],
+            questions: [
+              {
+                lesson: 'تنوع الثدييات',
+                q: 'أي المخلوقات التالية يُعد من الثدييات الكيسية؟',
+                options: ['منقار البط', 'الكنغر (والكوالا)', 'الخفاش', 'الدلفين'],
+                answer: 1,
+                exp: 'الكنغر والكوالا من الثدييات الكيسية التي تلد صغاراً غير مكتملة النمو يكملون نموهم داخل كيس يضم الغدد اللبنية.'
+              },
+              {
+                lesson: 'خصائص الثدييات',
+                q: 'من الخصائص المميزة لجميع الثدييات دون استثناء وجود:',
+                options: ['المشيمة الداخلية', 'الشعر والغدد اللبنية', 'الأسنان المتخصصة فقط', 'الحوافر'],
+                answer: 1,
+                exp: 'تتميز جميع الثدييات بوجود الشعر (أو الفراء) والغدد اللبنية التي تفرز الحليب لتغذية الصغار.'
+              },
+              {
+                lesson: 'خصائص الثدييات',
+                q: 'تُعد الثدييات من الحيوانات ثابتة درجة الحرارة ولها معدل أيض مرتفع لتلبية احتياجات:',
+                options: ['النشاط والحركة وتوليد الحرارة الداخلية', 'الكمون الشتوي الدائم', 'التنفس الخيشومي', 'العيش دون أكسجين'],
+                answer: 0,
+                exp: 'تستهلك الثدييات طاقة لرفع درجة حرارتها داخلياً والحفاظ عليها ثابتة.'
+              },
+              {
+                lesson: 'خصائص الثدييات',
+                q: 'تتنوع الأسنان في معظم الثدييات (قواطع، أنياب، ضواحك، طواحن) لكي تتلاءم مع:',
+                options: ['نوع الغذاء وطريقة الحصول عليه', 'لون الفراء', 'طول الذيل', 'عدد الأصابع فقط'],
+                answer: 0,
+                exp: 'شكل الأسنان وحجمها يختلفان بحسب كون الثديي آكل أعشاب أو لحوم أو قارتاً.'
+              },
+              {
+                lesson: 'خصائص الثدييات',
+                q: 'العضلة التي تفصل التجويف الصدري عن التجويف البطني وتساعد في عملية التنفس في الثدييات هي:',
+                options: ['الحجاب الحاجز', 'العضلة الدالية', 'العضلة التوأمية', 'العضلة العاصرة'],
+                answer: 0,
+                exp: 'انقباض الحجاب الحاجز وانبساطه يغيران حجم التجويف الصدري ويساعدان في الشهيق والزفير.'
+              },
+              {
+                lesson: 'خصائص الثدييات',
+                q: 'تُعد الغدد العرقية في الثدييات مهمة في:',
+                options: ['تنظيم درجة حرارة الجسم عبر التبخر', 'إنتاج الحليب للصغار', 'إفراز الإنزيمات الهاضمة', 'بناء العظام'],
+                answer: 0,
+                exp: 'يتبخر العرق من سطح الجلد فيمتص حرارة ويبرد الجسم عند ارتفاع حرارته.'
+              },
+              {
+                lesson: 'خصائص الثدييات',
+                q: 'يمتلك دماغ الثدييات حجماً كبيراً نسبياً مقارنة بحجم الجسم خاصة منطقة:',
+                options: ['المخ (والقشرة المخية)', 'النخاع المستطيل فقط', 'البطين الرابع', 'القناة السمعية'],
+                answer: 0,
+                exp: 'تطور المخ وقشرته في الثدييات يرتبط بقدرات التعلم والذاكرة والسلوك المعقد.'
+              },
+              {
+                lesson: 'تنوع الثدييات',
+                q: 'الثدييات الأولية (مثل منقار البط وآكل النمل الشوكي) تتميز بأنها:',
+                options: ['تضع بيوضاً ذات قشرة جلدية وتفرز حليباً من غدد دون حلمات', 'تلد أجنة مكتملة النمو بمشيمة معقدة', 'تعيش في الأشجار وتملك كيساً بطنياً', 'تطير بالأجنحة الريشية'],
+                answer: 0,
+                exp: 'الثدييات الأولية تضع بيضاً وتغذي صغارها بالحليب الذي يفرز على الجلد أو منطقة مخصصة.'
+              },
+              {
+                lesson: 'تنوع الثدييات',
+                q: 'تُعد الخفافيش من الثدييات المشيمية القادرة على:',
+                options: ['الطيران الحقيقي بأجنحة جلدية ممتدة بين الأصابع', 'الغوص لأعماق المحيطات دون تنفس', 'وضع البيض في الرمال', 'التنفس بالخياشيم'],
+                answer: 0,
+                exp: 'الخفافيش ثدييات مشيمية تمتلك غشاءً جلدياً مشدوداً على عظام الأصابع الطويلة يمكّنها من الطيران.'
+              },
+              {
+                lesson: 'تنوع الثدييات',
+                q: 'تتميز الثدييات المشيمية بوجود مشيمة تغذي الجنين داخل الرحم وتسمح بـ:',
+                options: ['بقائه فترة أطول ونموه بشكل متقدم قبل الولادة', 'فقسه خارج الجسم بعد ساعات', 'توقف نموه حتى البلوغ', 'تبديل جلده أسبوعياً'],
+                answer: 0,
+                exp: 'توفر المشيمة تبادلاً فعالاً للمواد الغذائية والأكسجين والفضلات بين الأم والجنين.'
+              },
+              {
+                lesson: 'تنوع الثدييات',
+                q: 'تنتمي الحيتان والدلافين إلى رتبة الحيتانيات وهي من الثدييات:',
+                options: ['المشيمية المتكيفة للحياة المائية', 'الأولية البيوضة', 'الكيسية الجرابية', 'البرمائية الحرشفية'],
+                answer: 0,
+                exp: 'الحيتانيات ثدييات مشيمية أجسامها انسيابية ولها زعانف ولها رئات تتنفس بها الهواء عند السطح.'
+              },
+              {
+                lesson: 'تنوع الثدييات',
+                q: 'تضم رتبة الرئيسيات مخلوقات مثل الليمور والقردة والإنسان وتتميز بـ:',
+                options: ['أصابع قابلة للالتفاف وإبهام قابل للتقابل ورؤية مجسمة أمامية', 'حوافر صلبة للركض السريع', 'خراطيم طويلة لجمع الماء', 'أصداف خارجية'],
+                answer: 0,
+                exp: 'تساعد الأيدي القابلة للإمساك والرؤية المجسمة الرئيسيات على تسلق الأشجار والتعامل الدقيق مع الأشياء.'
+              }
+            ]
+          },
+          {
+            id: 'b21_c4',
+            title: 'الفصل 4: الجهاز الهيكلي والعضلي',
+            lessons: ['الجهاز الهيكلي', 'الجهاز العضلي'],
+            questions: [
+              {
+                lesson: 'الجهاز الهيكلي',
+                q: 'يربط النسيج الضام القوي المسمى بالوتر:',
+                options: ['عظمة بعظمة أخرى', 'عضلة بعظمة', 'غضروف بجلد', 'عصباً بعضلة'],
+                answer: 1,
+                exp: 'الأوتار تربط العضلات الهيكلية بالعظام لنقل قوة الانقباض العضلي وتحريك العظام، بينما تربط الأربطة العظام ببعضها.'
+              },
+              {
+                lesson: 'الجهاز العضلي',
+                q: 'أثناء انقباض العضلة الهيكلية وفق نظرية الخيوط المنزلقة، تنزلق خيوط الأكتين نحو مركز القطعة العضلية بمساعدة أيونات:',
+                options: ['الصوديوم (Na+)', 'الكالسيوم (Ca2+)', 'البوتاسيوم (K+)', 'الكلوريد (Cl-)'],
+                answer: 1,
+                exp: 'تتحرر أيونات الكالسيوم فترتبط بالتروبونين وتكشف مواقع ارتباط رؤوس الميوسين على خيوط الأكتين.'
+              },
+              {
+                lesson: 'الجهاز الهيكلي',
+                q: 'يتكون الهيكل المحوري في جسم الإنسان من:',
+                options: ['الجمجمة والعمود الفقري والقفص الصدري (والأضلاع والقص)', 'عظام الطرفين العلويين والسفليين فقط', 'حزام الحوض والكتف', 'الأوتار والأربطة'],
+                answer: 0,
+                exp: 'يشمل الهيكل المحوري الجمجمة والعمود الفقري والقفص الصدري لحماية الأعضاء الحيوية كالدماغ والقلب والرئتين.'
+              },
+              {
+                lesson: 'الجهاز الهيكلي',
+                q: 'تُنتج خلايا الدم الحمراء والبيضاء والصفائح الدموية في:',
+                options: ['نخاع العظم الأحمر', 'السمحاق الخارجي', 'الغضروف الزجاجي', 'الأربطة الليفية'],
+                answer: 0,
+                exp: 'نخاع العظم الأحمر هو الموضع الرئيسي لتكوين خلايا الدم في جسم الإنسان.'
+              },
+              {
+                lesson: 'الجهاز الهيكلي',
+                q: 'المفصل الذي يسمح بحركة واسعة في جميع الاتجاهات مثل مفصل الكتف والورك يُسمى مفصلاً:',
+                options: ['كروياً (حقيّاً)', 'رزياً', 'محورياً', 'درزياً ثابتاً'],
+                answer: 0,
+                exp: 'المفصل الكروي يتيح حركة دائرية واسعة في اتجاهات متعددة كما في الكتف والورك.'
+              },
+              {
+                lesson: 'الجهاز الهيكلي',
+                q: 'الخلايا التي تبني وتكون نسيجاً عظمياً جديداً وتعمل على نمو العظام وإصلاحها تُسمى:',
+                options: ['الخلايا البانية للعظم', 'الخلايا الهادمة للعظم فقط', 'الخلايا العصبية', 'الخلايا الطلائية'],
+                answer: 0,
+                exp: 'الخلايا البانية للعظم تفرز المادة البينية للعظم وتساعد في بنائه وترميمه.'
+              },
+              {
+                lesson: 'الجهاز الهيكلي',
+                q: 'تعمل الخلايا الهادمة للعظم على:',
+                options: ['تحطيم الخلايا العظمية الهرمة أو التالفة وإطلاق الكالسيوم عند الحاجة', 'إنتاج الأكسجين', 'نقل السيالات العصبية', 'تخزين الدهون في الجلد'],
+                answer: 0,
+                exp: 'تساعد الخلايا الهادمة في إعادة تشكيل العظام وتنظيم مستوى الكالسيوم في الدم.'
+              },
+              {
+                lesson: 'الجهاز العضلي',
+                q: 'العضلات التي توجد في جدران الأعضاء الداخلية مثل المعدة والأمعاء والأوعية الدموية وتعمل لاإرادياً هي العضلات:',
+                options: ['الملساء', 'الهيكلية', 'القلبية المخططة', 'الإرادية فقط'],
+                answer: 0,
+                exp: 'العضلات الملساء غير مخططة ولاإرادية وتتحكم في حركة المواد داخل الأعضاء والأوعية الدموية.'
+              },
+              {
+                lesson: 'الجهاز العضلي',
+                q: 'تتميز العضلات القلبية بأنها:',
+                options: ['مخططة ولاإرادية وتحتوي على أقراص بينية تنسق الانقباض', 'إرادية وترتبط بالعظام بالأوتار', 'غير مخططة وتوجد في الأمعاء', 'تعمل بالانتشار دون طاقة'],
+                answer: 0,
+                exp: 'تجمع العضلة القلبية بين التخطيط والانقباض اللاإرادي المستمر وتنسقها الأقراص البينية لضخ الدم.'
+              },
+              {
+                lesson: 'الجهاز العضلي',
+                q: 'تُعد الطاقة المباشرة اللازمة لانقباض العضلة وانفصال رؤوس الميوسين عن الأكتين هي جزيئات:',
+                options: ['ATP', 'DNA', 'RNA', 'الجلوكوز غير المحلل'],
+                answer: 0,
+                exp: 'تحتاج عملية انقباض العضلة وانبساطها إلى طاقة مستمدة من ATP.'
+              },
+              {
+                lesson: 'الجهاز العضلي',
+                q: 'عندما تنقبض العضلة ثنائية الرؤوس العضدية في الذراع فإنها:',
+                options: ['تثني الساعد نحو العضد (تنقبض بينما تنبسط العضلة الثلاثية المقابلة)', 'تبسط الذراع وتمدها بالكامل', 'تثبت الجمجمة', 'تحرك القفص الصدري'],
+                answer: 0,
+                exp: 'تعمل العضلات الهيكلية غالباً في أزواج متضادة؛ بانقباض المثنية وانبساط الباسطة يرتفع الساعد.'
+              },
+              {
+                lesson: 'الجهاز العضلي',
+                q: 'تُعد وحدة الحركة في العضلة الهيكلية مكونة من:',
+                options: ['عصبون حركي والألياف العضلية المرتبطة به', 'عظمة ومفصل فقط', 'وتر ورباط', 'شعيرة دموية وعصب حسي'],
+                answer: 0,
+                exp: 'الوحدة الحركية هي عصبون حركي واحد وجميع الألياف العضلية التي يغذيها.'
+              }
+            ]
+          },
+          {
+            id: 'b21_c5',
+            title: 'الفصل 5: الجهاز العصبي',
+            lessons: ['تركيب الجهاز العصبي', 'تنظيم الجهاز العصبي'],
+            questions: [
+              {
+                lesson: 'تنظيم الجهاز العصبي',
+                q: 'في الرسم الموضح للدماغ، أي جزء يسيطر على الأنشطة اللاإرادية الحيوية مثل ضربات القلب والتنفس وضغط الدم؟',
+                svg: `<svg width="260" height="140" viewBox="0 0 260 140" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M70,80 C60,30 180,20 190,70 C195,90 160,95 140,85 Z" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+                  <ellipse cx="165" cy="95" rx="22" ry="15" fill="#7dd3fc" stroke="#0284c7" stroke-width="1.5"/>
+                  <rect x="125" y="85" width="14" height="35" fill="#1e3a8a"/>
+                  <text x="165" y="125" font-size="11" fill="#1e3a8a" text-anchor="middle" font-weight="bold" font-family="Cairo">النخاع المستطيل</text>
+                </svg>`,
+                caption: 'مراكز التحكم في الدماغ',
+                options: ['المخ', 'المخيخ', 'النخاع المستطيل', 'القشرة البصرية'],
+                answer: 2,
+                exp: 'النخاع المستطيل يقع في جذع الدماغ وينظم العمليات اللاإرادية الأساسية كالتنفس وسرعة القلب وضغط الدم.'
+              },
+              {
+                lesson: 'تركيب الجهاز العصبي',
+                q: 'تزداد سرعة انتقال السيال العصبي في المحاور العصبية المغلفة بغلاف مايليني لأن السيال يقفز بين:',
+                options: ['الزوائد الشجيرية', 'عقد رانفييه', 'أجسام الخلايا', 'المستقبلات الحسية'],
+                answer: 1,
+                exp: 'الغلاف المايليني عازل كهربائي، فينتقل السيال العصبي بالقفز السريع من عقدة رانفييه إلى أخرى فيما يُسمى بالتوصيل الوثبي.'
+              },
+              {
+                lesson: 'تركيب الجهاز العصبي',
+                q: 'الجزء من الخلية العصبية الذي يستقبل الإشارات والمنبهات من الخلايا الأخرى وينقلها نحو جسم الخلية هو:',
+                options: ['الزوائد الشجيرية', 'المحور الأسطواني', 'الغمد المايليني', 'النهايات التشابكية'],
+                answer: 0,
+                exp: 'الزوائد الشجيرية متفرعة وتستقبل السيالات العصبية وتوجهها نحو جسم الخلية العصبية.'
+              },
+              {
+                lesson: 'تركيب الجهاز العصبي',
+                q: 'تُفرز النواقل العصبية في منطقة التشابك العصبي من:',
+                options: ['الأزرار / النهايات المحورية للخلية العصبية المرسلة', 'الزوائد الشجيرية فقط', 'الغلاف المايليني', 'نواة الخلية'],
+                answer: 0,
+                exp: 'تتحرر النواقل العصبية من الحويصلات في النهايات المحورية لتعبر الشق التشابكي وترتبط بمستقبلات الخلية المستقبلة.'
+              },
+              {
+                lesson: 'تركيب الجهاز العصبي',
+                q: 'الخلية العصبية التي تنقل السيالات العصبية من المستقبلات الحسية إلى الجهاز العصبي المركزي هي عصبون:',
+                options: ['حسي', 'حركي', 'موصل (بيني)', 'دبقي'],
+                answer: 0,
+                exp: 'العصبونات الحسية تنقل المعلومات من أعضاء الحس والبيئة نحو الدماغ والحبل الشوكي.'
+              },
+              {
+                lesson: 'تركيب الجهاز العصبي',
+                q: 'الخلية العصبية الموصلة (البينية) توجد غالباً في:',
+                options: ['الدماغ والحبل الشوكي وتوصل بين العصبونات الحسية والحركية', 'الجلد الخارجي فقط', 'الأوتار العضلية', 'الدم'],
+                answer: 0,
+                exp: 'تقع العصبونات الموصلة داخل الجهاز العصبي المركزي وتحلل وتنقل الإشارات بين العصبونات.'
+              },
+              {
+                lesson: 'تركيب الجهاز العصبي',
+                q: 'في وقت الراحة، يكون غشاء الخلية العصبية مستقطباً بحيث يكون السطح الداخلي:',
+                options: ['سالباً مقارنة بالسطح الخارجي الموجب', 'موجباً مقارنة بالسطح الخارجي السالب', 'متعادلاً كهربائياً تماماً', 'خالياً من الأيونات'],
+                answer: 0,
+                exp: 'جهد الراحة ينتج عن توزيع الأيونات (مثل الصوديوم والبوتاسيوم) فيجعل الداخل سالباً نسبياً مقارنة بالخارج.'
+              },
+              {
+                lesson: 'تنظيم الجهاز العصبي',
+                q: 'يتكون الجهاز العصبي المركزي من:',
+                options: ['الدماغ والحبل الشوكي', 'الأعصاب القحفية والشوكية فقط', 'الجهاز السمبثاوي والجارسمبثاوي', 'المستقبلات الحسية'],
+                answer: 0,
+                exp: 'الجهاز العصبي المركزي يضم الدماغ والحبل الشوكي وهما مركز المعالجة والتنسيق الرئيسي.'
+              },
+              {
+                lesson: 'تنظيم الجهاز العصبي',
+                q: 'الجزء من الدماغ المسؤول عن تنسيق حركات العضلات والاتزان وضبط الوضع الجسمي هو:',
+                options: ['المخيخ', 'تحت المهاد', 'النخاع المستطيل', 'الفص القفوي'],
+                answer: 0,
+                exp: 'ينسق المخيخ الحركات الإرادية ويحافظ على توازن الجسم وتناسق حركته.'
+              },
+              {
+                lesson: 'تنظيم الجهاز العصبي',
+                q: 'يستجيب الجهاز العصبي السمبثاوي في مواقف الخوف والجهد والطوارئ عبر:',
+                options: ['زيادة سرعة القلب وتوسيع القصبات الهوائية ورفع جاهزية الجسم', 'زيادة الهضم وإبطاء نبض القلب باستمرار', 'تضييق حدقة العين في الظلام الشديد', 'إيقاف التنفس'],
+                answer: 0,
+                exp: 'ينشط الجهاز السمبثاوي استجابة الكر أو الفرار لتهيئة الجسم لمواجهة التحديات.'
+              },
+              {
+                lesson: 'تنظيم الجهاز العصبي',
+                q: 'القوس الانعكاسية استجابة سريعة ولاإرادية لمثير معين وتتم غالباً عبر:',
+                options: ['الحبل الشوكي دون انتظار معالجة واعية مطولة في الدماغ', 'المخ فقط', 'الأعصاب البصرية', 'الغدة النخامية'],
+                answer: 0,
+                exp: 'تسمح القوس الانعكاسية باستجابة فورية تحمي الجسم مثل سحب اليد عند لمس جسم ساخن.'
+              },
+              {
+                lesson: 'تنظيم الجهاز العصبي',
+                q: 'تقع منطقة تحت المهاد في الدماغ وتشارك في تنظيم:',
+                options: ['درجة الحرارة والعطش والجوع والاتزان الداخلي والغدة النخامية', 'الرؤية في الفص القفوي', 'السمع في الفص الصدغي', 'حركة الأصابع الدقيقة فقط'],
+                answer: 0,
+                exp: 'تحت المهاد حلقة وصل مهمة بين الجهاز العصبي وجهاز الغدد الصم وتضبط عوامل الاتزان الداخلي.'
+              }
+            ]
+          },
+          {
+            id: 'b21_c6',
+            title: 'الفصل 6: أجهزة الدوران والتنفس والإخراج',
+            lessons: ['جهاز الدوران', 'الجهاز التنفسي والإخراجي'],
+            questions: [
+              {
+                lesson: 'جهاز الدوران',
+                q: 'تُعد فصيلة الدم (O) معطياً عاماً لخلايا الدم الحمراء لأن خلاياها لا تحمل على سطحها:',
+                options: ['أجساماً مضادة', 'مولدات الضد A أو B', 'عامل Rh', 'هيموجلوبين'],
+                answer: 1,
+                exp: 'خلايا الدم الحمراء لفصيلة O لا تحتوي على مولدات الضد A أو B فلا تهاجمها الأجسام المضادة في دم المستقبل.'
+              },
+              {
+                lesson: 'الجهاز التنفسي والإخراجي',
+                q: 'يحدث تبادل الغازات (الأكسجين وثاني أكسيد الكربون) في الرئتين بالانتشار البسيط عبر جدر:',
+                options: ['القصبة الهوائية', 'الحويصلات الهوائية والشعيرات الدموية المحيطة بها', 'البلعوم', 'الحنجرة'],
+                answer: 1,
+                exp: 'الحويصلات الهوائية رقيقة الجدر ومحاطة بشبكة كثيفة من الشعيرات الدموية مما يسهل تبادل الغازات بالانتشار.'
+              },
+              {
+                lesson: 'جهاز الدوران',
+                q: 'الحجرة القلبية التي تستقبل الدم المؤكسج القادم من الرئتين عبر الأوردة الرئوية هي:',
+                options: ['الأذين الأيسر', 'الأذين الأيمن', 'البطين الأيسر', 'البطين الأيمن'],
+                answer: 0,
+                exp: 'يستقبل الأذين الأيسر الدم الغني بالأكسجين من الرئتين ثم يضخه إلى البطين الأيسر.'
+              },
+              {
+                lesson: 'جهاز الدوران',
+                q: 'البطين الأيسر يضخ الدم إلى جميع أنحاء الجسم عبر الشريان:',
+                options: ['الأبهر (الأورطي)', 'الرئوي', 'الأجوف العلوي', 'التاجي فقط'],
+                answer: 0,
+                exp: 'يضخ البطين الأيسر الدم المؤكسج بقوة في الشريان الأبهر لتوزيعه على أجهزة الجسم المختلفة.'
+              },
+              {
+                lesson: 'جهاز الدوران',
+                q: 'تتميز الشرايين مقارنة بالأوردة بأن جدرانها:',
+                options: ['أكثر سمكاً ومرونة لتحمل ضغط الدم المرتفع الناتج عن ضخ القلب', 'رقيقة جداً وتحتوي على صمامات في معظمها', 'خالية من العضلات الملساء', 'تنقل دماً غير مؤكسج دائماً'],
+                answer: 0,
+                exp: 'تتحمل الشرايين ضغط الدم العالي بفضل جدرانها السميكة المرنة العضلية.'
+              },
+              {
+                lesson: 'جهاز الدوران',
+                q: 'تُعد الصفائح الدموية أجزاءً خلوية ضرورية في:',
+                options: ['تخثر الدم ومنع النزيف عند حدوث جرح', 'نقل الأكسجين من الرئتين', 'مقاومة الفيروسات بالأجسام المضادة', 'هضم البروتينات'],
+                answer: 0,
+                exp: 'تتجمع الصفائح الدموية وتشارك في سلسلة تفاعلات تكوّن الخثرة لإيقاف النزيف.'
+              },
+              {
+                lesson: 'جهاز الدوران',
+                q: 'تمنع الصمامات الموجودة في القلب وبعض الأوردة:',
+                options: ['رجوع الدم في الاتجاه المعاكس', 'مرور الدم إلى الشعيرات الدموية', 'تأكسد الهيموجلوبين', 'نبض القلب'],
+                answer: 0,
+                exp: 'تضمن الصمامات جريان الدم في اتجاه واحد ثابت.'
+              },
+              {
+                lesson: 'الجهاز التنفسي والإخراجي',
+                q: 'أثناء الشهيق الطبيعي في الإنسان، ينقبض الحجاب الحاجز ويتحرك للأسفل مما يؤدي إلى:',
+                options: ['زيادة حجم التجويف الصدري وانخفاض الضغط داخل الرئتين فيدخل الهواء', 'نقص حجم التجويف الصدري وخروج الهواء', 'انكماش الحويصلات وإغلاق القصبة الهوائية', 'توقف تبادل الغازات'],
+                answer: 0,
+                exp: 'اتساع التجويف الصدري يقلل الضغط الداخلي في الرئتين مقارنة بالضغط الجوي فيندفع الهواء للداخل.'
+              },
+              {
+                lesson: 'الجهاز التنفسي والإخراجي',
+                q: 'ينتقل الأكسجين من الحويصلات الهوائية إلى الدم ليرتبط ببروتين:',
+                options: ['الهيموجلوبين في خلايا الدم الحمراء', 'الأنسولين', 'الكيراتين', 'الفيبرينوجين'],
+                answer: 0,
+                exp: 'يرتبط الأكسجين بالهيموجلوبين داخل خلايا الدم الحمراء ليُنقل إلى خلايا الجسم.'
+              },
+              {
+                lesson: 'الجهاز التنفسي والإخراجي',
+                q: 'الوحدة الوظيفية الأساسية في الكلية التي ترشح الدم وتكون البول هي:',
+                options: ['النفרון (الوحدة الأنبوبية الكلوية)', 'الحويصلة الهوائية', 'المثانة البولية', 'الحالب'],
+                answer: 0,
+                exp: 'يحتوي كل نفרון على كبة ومحفظة بومان وأنابيب كلوية تقوم بترشيح الدم وإعادة امتصاص المواد المفيدة وإفراز الفضلات.'
+              },
+              {
+                lesson: 'الجهاز التنفسي والإخراجي',
+                q: 'تُعاد في الأنابيب الكلوية للنفרון مواد مهمة إلى الدم مثل:',
+                options: ['الجلوكوز والماء والأيونات المفيدة', 'جميع الفضلات السامة', 'خلايا الدم الحمراء', 'البروتينات الكبيرة'],
+                answer: 0,
+                exp: 'تستعيد الكلية المواد النافعة كالجلوكوز والماء والأملاح حتى لا تُفقد مع البول.'
+              },
+              {
+                lesson: 'الجهاز التنفسي والإخراجي',
+                q: 'العضو الذي يخزن البول مؤقتاً قبل التخلص منه خارج الجسم هو:',
+                options: ['المثانة البولية', 'الكلية اليمنى', 'الطحال', 'البنكرياس'],
+                answer: 0,
+                exp: 'تتجمع البول القادم عبر الحالبين في المثانة البولية لحين إفراغه.'
+              }
+            ]
+          },
+          {
+            id: 'b21_c7',
+            title: 'الفصل 7: جهازا الهضم والغدد الصم',
+            lessons: ['الجهاز الهضمي', 'جهاز الغدد الصم'],
+            questions: [
+              {
+                lesson: 'جهاز الغدد الصم',
+                q: 'عند انخفاض مستوى الجلوكوز في الدم، تفرز خلايا ألفا في جزر لانجرهانز بالبنكرياس هرمون:',
+                options: ['الإنسولين', 'الجلوكاجون', 'الثيروكسين', 'الكورتيزول'],
+                answer: 1,
+                exp: 'يحفز الجلوكاجون الكبد على تحويل الجلايكوجين المخزن إلى جلوكوز وإطلاقه في الدم لرفع مستواه إلى الحد الطبيعي.'
+              },
+              {
+                lesson: 'الجهاز الهضمي',
+                q: 'تُفرز العصارة الصفراوية من الكبد وتُخزن في الحوصلة الصفراوية لتعمل على:',
+                options: ['هضم البروتينات في المعدة', 'تجزئة الدهون (مستحلب دهني) لزيادة مساحة سطحها', 'امتصاص الماء في الأمعاء الدقيقة', 'تحويل النشا إلى جلوكوز'],
+                answer: 1,
+                exp: 'العصارة الصفراوية لا تحتوي على إنزيمات هاضمة، لكنها تحول قطرات الدهون الكبيرة إلى قطرات صغيرة ليسهل عمل إنزيم اللايبيز.'
+              },
+              {
+                lesson: 'الجهاز الهضمي',
+                q: 'يبدأ الهضم الكيميائي للنشويات في الفم بواسطة إنزيم:',
+                options: ['الأميليز اللعابي', 'البيبسين', 'اللايبيز', 'التربسين'],
+                answer: 0,
+                exp: 'يفرز اللعاب إنزيم الأميليز الذي يبدأ بتفكيك الكربوهيدرات المعقدة (النشا) إلى سكريات أبسط في الفم.'
+              },
+              {
+                lesson: 'الجهاز الهضمي',
+                q: 'تفرز المعدة عصارة معدية حمضية تحتوي على حمض الهيدروكلوريك (HCl) وإنزيم البيبسين الذي يهضم:',
+                options: ['البروتينات', 'الدهون الثلاثية', 'السليلوز', 'الفيتامينات الدهنية'],
+                answer: 0,
+                exp: 'ينشط الوسط الحمضي في المعدة إنزيم البيبسين الذي يبدأ بهضم البروتينات.'
+              },
+              {
+                lesson: 'الجهاز الهضمي',
+                q: 'تحدث معظم عمليات الهضم النهائي وامتصاص المواد الغذائية المهضومة إلى الدم في:',
+                options: ['الأمعاء الدقيقة', 'المريء', 'المعدة فقط', 'المستقيم'],
+                answer: 0,
+                exp: 'الأمعاء الدقيقة طويلة ومزودة بخملات تزيد مساحة الامتصاص وتنقل المغذيات إلى الدم واللمف.'
+              },
+              {
+                lesson: 'الجهاز الهضمي',
+                q: 'تزيد الخملات والخملات الدقيقة في جدار الأمعاء الدقيقة من:',
+                options: ['مساحة السطح لزيادة كفاءة امتصاص الغذاء', 'إفراز حمض الهيدروكلوريك', 'تخزين البول', 'ضخ الدم'],
+                answer: 0,
+                exp: 'تضاعف الخملات المساحة السطحية للأمعاء الدقيقة مما يجعل امتصاص الغذاء سريعاً وفعالاً.'
+              },
+              {
+                lesson: 'الجهاز الهضمي',
+                q: 'تعمل الأمعاء الغليظة بشكل رئيسي على:',
+                options: ['امتصاص الماء المتبقي وتكوين الفضلات الصلبة وإخراجها', 'هضم البروتينات بالكامل', 'إنتاج الأنسولين', 'ترشيح الدم'],
+                answer: 0,
+                exp: 'تمتص الأمعاء الغليظة الماء والأملاح من بقايا الطعام غير المهضوم وتدفع الفضلات نحو المستقيم.'
+              },
+              {
+                lesson: 'جهاز الغدد الصم',
+                q: 'تفرز الغدد الصم هرموناتها مباشرة إلى:',
+                options: ['مجرى الدم لتصل إلى الأعضاء المستهدفة', 'قنوات تصب على الجلد فقط', 'تجويف المعدة', 'القصبة الهوائية'],
+                answer: 0,
+                exp: 'الهرمونات مواد كيميائية تفرزها الغدد الصم وتنتقل عبر الدم لتؤثر في خلايا أو أعضاء مستهدفة ذات مستقبلات خاصة.'
+              },
+              {
+                lesson: 'جهاز الغدد الصم',
+                q: 'عند ارتفاع مستوى الجلوكوز في الدم بعد تناول الطعام، تفرز خلايا بيتا في البنكرياس هرمون:',
+                options: ['الأنسولين', 'الجلوكاجون', 'الأدرينالين', 'الكالسيتونين'],
+                answer: 0,
+                exp: 'يحفز الأنسولين الخلايا على امتصاص الجلوكوز من الدم والكبد على تخزينه كجلايكوجين لخفض مستوى السكر.'
+              },
+              {
+                lesson: 'جهاز الغدد الصم',
+                q: 'تُلقب الغدة النخامية أحياناً بـ (سيدة الغدد) لأنها تفرز هرمونات تنظم عمل:',
+                options: ['عدد من الغدد الصم الأخرى في الجسم', 'العضلات الهيكلية مباشرة فقط', 'الهضم في الفم', 'التنفس الخيشومي'],
+                answer: 0,
+                exp: 'تفرز الغدة النخامية هرمونات منشطة تتحكم في غدد أخرى مثل الغدة الدرقية والغدد الكظرية والمناسل.'
+              },
+              {
+                lesson: 'جهاز الغدد الصم',
+                q: 'تفرز الغدة الدرقية هرمون الثيروكسين الذي ينظم:',
+                options: ['معدل الأيض العام في الجسم', 'مستوى الكالسيوم بخفضه فقط عبر الكبد', 'النوم واليقظة عبر الميلاتونين', 'تخثر الدم'],
+                answer: 0,
+                exp: 'يضبط الثيروكسين سرعة التفاعلات الأيضية واستهلاك الطاقة في خلايا الجسم.'
+              },
+              {
+                lesson: 'جهاز الغدد الصم',
+                q: 'في المواقف المفاجئة والضغط النفسي، تفرز الغدة الكظرية هرموني الأدرينالين والنورادرينالين اللذين يرفعان:',
+                options: ['اليقظة وسرعة القلب وضغط الدم ومستوى الطاقة المتاحة', 'نعاس الجسم بشكل فوري', 'إفراز اللعاب بكثرة لتبريد الجسم', 'كثافة العظام فوراً'],
+                answer: 0,
+                exp: 'تساعد هرمونات الكظرية الجسم على الاستجابة السريعة للمواقف الضاغطة.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'bio2_2',
+        num: '03',
+        title: 'أحياء 2-2',
+        desc: 'التكاثر والنمو في الإنسان، المناعة، النباتات اللاوعائية والوعائية، تركيب النبات، والوراثة الجزيئية.',
+        chapters: [
+          {
+            id: 'b22_c1',
+            title: 'الفصل 1: التكاثر والنمو في الإنسان',
+            lessons: ['جهازا التكاثر في الإنسان', 'مراحل نمو الجنين'],
+            questions: [
+              {
+                lesson: 'جهازا التكاثر في الإنسان',
+                q: 'التركيب الذي ينتج الحيوانات المنوية وهرمون التستوستيرون في الجهاز التناسلي الذكري هو:',
+                options: ['البربخ', 'الخصية', 'البروستاتا', 'الحوصلة المنوية'],
+                answer: 1,
+                exp: 'تتكون الحيوانات المنوية في الأنابيب المنوية داخل الخصيتين، وتفرز الخلايا البينية هرمون التستوستيرون.'
+              },
+              {
+                lesson: 'مراحل نمو الجنين',
+                q: 'العضو الذي يتكون من أنسجة الجنين والأم معاً لتبادل المواد الغذائية والفضلات والغازات بينهما هو:',
+                options: ['الحبل السري', 'المشيمة', 'الغشاء الرهلي', 'الرحم'],
+                answer: 1,
+                exp: 'المشيمة تتيح تبادل الأكسجين والغذاء من دم الأم إلى دم الجنين ونقل الفضلات وثاني أكسيد الكربون من الجنين دون اختلاط الدم مباشرة.'
+              },
+              {
+                lesson: 'جهازا التكاثر في الإنسان',
+                q: 'يحدث إخصاب البويضة بالحيوان المنوي في الجهاز التناسلي الأنثوي عادةً في:',
+                options: ['قناة البيض (قناة فالوب)', 'المهبل', 'عنق الرحم', 'المبيض الخارجي'],
+                answer: 0,
+                exp: 'تلتقي البويضة بالحيوان المنوي عادةً في قناة البيض لتكوين اللاقحة (الزيجوت).'
+              },
+              {
+                lesson: 'جهازا التكاثر في الإنسان',
+                q: 'تُعد عملية خروج البويضة الناضجة من المبيض باتجاه قناة البيض:',
+                options: ['الإباضة', 'الإخصاب', 'الطمث', 'الانغراس'],
+                answer: 0,
+                exp: 'الإباضة هي انطلاق خلية بيضية ثانوية من الجريب الناضج في المبيض خلال الدورة الشهرية.'
+              },
+              {
+                lesson: 'جهازا التكاثر في الإنسان',
+                q: 'الهرمون الذي يفرزه الجسم الأصفر للمساعدة في الحفاظ على سمك بطانة الرحم وتهيئتها للحمل هو:',
+                options: ['البروجستيرون', 'الأدرينالين', 'الثايروكسين', 'الجاسترين'],
+                answer: 0,
+                exp: 'يحافظ البروجستيرون على بطانة الرحم غنية بالأوعية الدموية لاستقبال الجنين ودعم الحمل.'
+              },
+              {
+                lesson: 'جهازا التكاثر في الإنسان',
+                q: 'يخزن البربخ الحيوانات المنوية ويوفر لها بيئة لكي:',
+                options: ['تنضج وتكتسب القدرة على الحركة', 'تتحول إلى بويضات', 'تُهضم بالإنزيمات', 'تُفرز هرمون الإنسولين'],
+                answer: 0,
+                exp: 'يمر الحيوان المنوي بالبربخ ليكتمل نضجه وتزداد قدرته الحركية قبل القذف.'
+              },
+              {
+                lesson: 'جهازا التكاثر في الإنسان',
+                q: 'العضو العضلي الذي يستقر فيه الجنين وينمو حتى الولادة هو:',
+                options: ['الرحم', 'المثانة', 'البربخ', 'الحالب'],
+                answer: 0,
+                exp: 'يوفر الرحم البيئة الحاضنة والعضلات القوية اللازمة لنمو الجنين وخروجه أثناء الولادة.'
+              },
+              {
+                lesson: 'مراحل نمو الجنين',
+                q: 'تبدأ حياة الجنين بعد الإخصاب بتكون خلية واحدة مخصبة تُسمى:',
+                options: ['اللاقحة (الزيجوت)', 'الجاميت', 'الكروموسوم', 'الجريب'],
+                answer: 0,
+                exp: 'اتحاد مشيج ذكري (1n) ومشيج أنثوي (1n) ينتج لاقحة ثنائية المجموعة الكروموسومية (2n).'
+              },
+              {
+                lesson: 'مراحل نمو الجنين',
+                q: 'تُعد مرحلة الجاسترولا مهمة في التكوين الجنيني لأنها تشهد:',
+                options: ['تمايز الطبقات الجنينية الثلاث التي ستكون مختلف أعضاء الجسم', 'توقف الانقسام الخلوي تماماً', 'الولادة الطبيعية', 'تكوين المشيمة فقط'],
+                answer: 0,
+                exp: 'في الجاسترولا تترتب الخلايا وتتشكل الطبقات الجنينية المولدة للأنسجة والأعضاء.'
+              },
+              {
+                lesson: 'مراحل نمو الجنين',
+                q: 'الغشاء الذي يحيط بالجنين مباشرة ويحتوي على سائل يحميه من الصدمات ويمنع جفافه هو:',
+                options: ['الغشاء الرهلي (الأمنيوني)', 'المشيمة', 'الحبل السري', 'الجسم الأصفر'],
+                answer: 0,
+                exp: 'السائل الرهلي يوسد الجنين ويحميه من الصدمات الميكانيكية والتغيرات الحرارية المفاجئة.'
+              },
+              {
+                lesson: 'مراحل نمو الجنين',
+                q: 'يربط الجنين بالمشيمة لنقل الدم والمواد الغذائية والفضلات:',
+                options: ['الحبل السري', 'قناة البيض', 'القصبة الهوائية', 'البربخ'],
+                answer: 0,
+                exp: 'يحتوي الحبل السري على أوعية دموية تصل بين جسم الجنين والمشيمة.'
+              },
+              {
+                lesson: 'مراحل نمو الجنين',
+                q: 'تُعد الأشهر الثلاثة الأولى من الحمل فترة حساسة للغاية لأن فيها:',
+                options: ['تتكون معظم الأعضاء والأجهزة الرئيسية للجنين وتكون أكثر عرضة للتأثر بالمواد الضارة', 'يكتمل نمو الجنين بالكامل ولا يتأثر بأي عامل', 'تنتهي الحاجة للتغذية', 'يبدأ الجنين بالتنفس الهوائي'],
+                answer: 0,
+                exp: 'في الثلث الأول تتشكل الأعضاء الأساسية لذا فإن الأدوية أو العدوى أو التدخين قد تسبب تشوهات خلقية.'
+              }
+            ]
+          },
+          {
+            id: 'b22_c2',
+            title: 'الفصل 2: جهاز المناعة',
+            lessons: ['المناعة غير المتخصصة', 'المناعة المتخصصة'],
+            questions: [
+              {
+                lesson: 'المناعة المتخصصة',
+                q: 'تُعد المناعة الناتجة عن تلقي لقاح يحتوي على مسبب مرض مضعف أو ميت مثالاً على:',
+                options: ['المناعة السلبية الطبيعية', 'المناعة الإيجابية الاصطناعية', 'المناعة السلبية الاصطناعية', 'الحواجز الفيزيائية'],
+                answer: 1,
+                exp: 'اللقاح يحفز الجهاز المناعي للجسم ذاتياً لإنتاج خلايا ذاكرة وأجسام مضادة، ولذلك تُسمى مناعة إيجابية اصطناعية.'
+              },
+              {
+                lesson: 'المناعة غير المتخصصة',
+                q: 'البروتينات التي تنتجها الخلايا المصابة بالفيروسات لتنبيه الخلايا المجاورة ومقاومة الفيروس تُسمى:',
+                options: ['الأجسام المضادة', 'الإنترفيرونات', 'الهستامين', 'المتممات'],
+                answer: 1,
+                exp: 'الإنترفيرونات بروتينات تفرزها الخلايا المصابة بالفيروسات وتمنع تضاعف الفيروس في الخلايا المجاورة.'
+              },
+              {
+                lesson: 'المناعة غير المتخصصة',
+                q: 'يُعد الجلد السليم والأغشية المخاطية خط الدفاع الأول في الجسم لأنها:',
+                options: ['تشكل حاجزاً فيزيائياً وكيميائياً يمنع دخول مسببات المرض', 'تنتج أجساماً مضادة متخصصة لكل فيروس', 'تتذكر المرض لسنوات طويلة', 'تفرز الإنسولين'],
+                answer: 0,
+                exp: 'يشكل الجلد والأغشية المخاطية والإفرازات كالدموع واللعاب خط الدفاع الأول غير المتخصص.'
+              },
+              {
+                lesson: 'المناعة غير المتخصصة',
+                q: 'تتميز الاستجابة المناعية غير المتخصصة بأنها:',
+                options: ['سريعة وتستجيب بالطريقة ذاتها لمختلف مسببات الأمراض', 'بطيئة وتستهدف مولد ضد واحداً فقط', 'تعتمد على الخلايا البائية المنتجة للأجسام المضادة', 'تنشأ بعد الولادة بسنوات فقط'],
+                answer: 0,
+                exp: 'المناعة الفطرية غير المتخصصة تعمل فوراً وبصورة عامة ضد الميكروبات الغازية.'
+              },
+              {
+                lesson: 'المناعة غير المتخصصة',
+                q: 'تفرز الخلايا الصارية والخلايا المصابة مادة الهستامين أثناء الالتهاب لتسبب:',
+                options: ['توسع الأوعية الدموية وزيادة نفاذيتها لوصول خلايا المناعة والبلعميات', 'تضييق الأوعية ومنع وصول الدم', 'تجلط الدم في الرئتين', 'إنتاج الأدرينالين'],
+                answer: 0,
+                exp: 'يسبب الهستامين احمراراً وتورماً موضعياً ليسهل وصول الخلايا البلعمية والبروتينات الدفاعية لموقع الإصابة.'
+              },
+              {
+                lesson: 'المناعة غير المتخصصة',
+                q: 'الخلايا الأكولة (البلعمية) تقضي على مسببات الأمراض عن طريق:',
+                options: ['ابتلاعها وهضمها داخل الخلية', 'إفراز الكلوروفيل', 'تكوين جدار كايتيني حولها', 'الاقتران بها'],
+                answer: 0,
+                exp: 'تبتلع الخلايا البلعمية البكتيريا والحطام الخلوي وتحللها بإنزيمات الليزوسومات.'
+              },
+              {
+                lesson: 'المناعة غير المتخصصة',
+                q: 'ارتفاع درجة حرارة الجسم المعتدل (الحمى) يساعد في مقاومة العدوى لأنه:',
+                options: ['يثبط نمو بعض مسببات المرض ويزيد نشاط بعض خلايا المناعة', 'يوقف عمل القلب مؤقتاً', 'يدمر خلايا الدم الحمراء السليمة', 'يمنع وصول الأكسجين للدماغ'],
+                answer: 0,
+                exp: 'الحمى المعتدلة آلية دفاعية تبطئ تكاثر بعض الميكروبات وتدعم الاستجابة المناعية.'
+              },
+              {
+                lesson: 'المناعة المتخصصة',
+                q: 'تُعد الخلايا التائية المساعدة محورية في المناعة المتخصصة لأنها:',
+                options: ['تنشط الخلايا البائية والخلايا التائية القاتلة وتنسق الاستجابة المناعية', 'تنتج الهيموجلوبين', 'تفرز العصارة الصفراوية', 'تخزن الكالسيوم'],
+                answer: 0,
+                exp: 'تفرز الخلايا التائية المساعدة سيتوكينات تحفز الخلايا البائية لإنتاج الأجسام المضادة وتنشط التائية السامة.'
+              },
+              {
+                lesson: 'المناعة المتخصصة',
+                q: 'تنتج الخلايا البائية البلازمية:',
+                options: ['أجساماً مضادة ترتبط بمولدات ضد محددة وتساعد في إبطال مفعولها', 'إنزيمات هضم النشا', 'هرمون التستوستيرون', 'جدراناً سليلوزية'],
+                answer: 0,
+                exp: 'ترتبط الأجسام المضادة نوعياً بمولدات الضد لتعادل السموم أو تسهل بلعمتها.'
+              },
+              {
+                lesson: 'المناعة المتخصصة',
+                q: 'تفسر خلايا الذاكرة (البائية والتائية) قدرة الجسم على:',
+                options: ['الاستجابة السريعة والقوية عند التعرض لنفس مولد الضد مرة أخرى (المناعة الثانوية)', 'نسيان مسببات المرض فوراً', 'إنتاج الأكسجين من الماء', 'تعديل فصيلة الدم'],
+                answer: 0,
+                exp: 'تبقى خلايا الذاكرة فترة طويلة لتوفر استجابة أسرع وأقوى عند تكرار الإصابة بنفس العامل الممرض.'
+              },
+              {
+                lesson: 'المناعة المتخصصة',
+                q: 'انتقال الأجسام المضادة من الأم إلى الجنين عبر المشيمة أو للرضيع عبر حليب الأم يُعد:',
+                options: ['مناعة سلبية طبيعية', 'مناعة إيجابية اصطناعية', 'استجابة التهابية أولية', 'مناعة خلوية دائمة من صنع الطفل'],
+                answer: 0,
+                exp: 'المناعة السلبية تمنح أجساماً مضادة جاهزة من مصدر خارجي دون أن ينتجها جهاز مناعة المستقبل بنفسه.'
+              },
+              {
+                lesson: 'المناعة المتخصصة',
+                q: 'المناعة التي تهاجم فيها الخلايا التائية السامة الخلايا المصابة بالفيروسات أو الخلايا السرطانية مباشرة تُسمى:',
+                options: ['المناعة الخلوية', 'المناعة السائلة فقط', 'الحواجز الجلدية', 'التجلط الدموي'],
+                answer: 0,
+                exp: 'تعتمد المناعة الخلوية على الخلايا التائية للتخلص من الخلايا المصابة أو غير الطبيعية.'
+              }
+            ]
+          },
+          {
+            id: 'b22_c3',
+            title: 'الفصل 3: مقدمة في النباتات',
+            lessons: ['النباتات اللاوعائية', 'النباتات الوعائية'],
+            questions: [
+              {
+                lesson: 'النباتات اللاوعائية',
+                q: 'تتميز النباتات اللاوعائية (مثل الحشائش الكبدية والحزازيات) بأن الطور السائد في دورة حياتها هو الطور:',
+                options: ['البوغي (2n)', 'المشيجي (1n)', 'الجنيني', 'البذري'],
+                answer: 1,
+                exp: 'في النباتات اللاوعائية يكون الطور المشيجي أحادي المجموعة الكروموسومية (1n) هو السائد والأكبر والأكثر وضوحاً.'
+              },
+              {
+                lesson: 'النباتات الوعائية',
+                q: 'تنتج النباتات معراة البذور (مثل الصنوبر) بذورها غالباً في:',
+                options: ['ثمار لحمية', 'مخاريط دون أن تحاط بثمرة', 'أزهار ملونة', 'أبواغ هوائية فقط'],
+                answer: 1,
+                exp: 'معراة البذور لا تكون بذورها محاطة بثمرة، بل تحمل غالباً على حراشف المخاريط.'
+              },
+              {
+                lesson: 'النباتات اللاوعائية',
+                q: 'تفتقر النباتات اللاوعائية إلى:',
+                options: ['أنسجة وعائية حقيقية (الخشب واللحاء) لنقل الماء والغذاء لمسافات طويلة', 'الكلوروفيل', 'الطور المشيجي', 'القدرة على البناء الضوئي'],
+                answer: 0,
+                exp: 'لعدم وجود أنسجة وعائية متخصصة، تبقى النباتات اللاوعائية صغيرة الحجم وتعتمد غالباً على الانتشار والأسموزية والبيئات الرطبة.'
+              },
+              {
+                lesson: 'النباتات اللاوعائية',
+                q: 'تحتاج النباتات اللاوعائية غالباً إلى وجود طبقة رقيقة من الماء لكي:',
+                options: ['تسبح الأمشاج الذكرية المهدبة وتصل إلى البويضة للإخصاب', 'تنمو الجذور الخشبية بعمق', 'تتفتح الأزهار', 'تتكون البذور الصلبة'],
+                answer: 0,
+                exp: 'تتطلب الحيوانات المنوية المهدبة في كثير من الحزازيات واللاوعائيات رطوبة أو ماءً للوصول إلى الأرشيجونة.'
+              },
+              {
+                lesson: 'النباتات اللاوعائية',
+                q: 'تُثبت الحشائش الكبدية والحزازيات نفسها في التربة أو الصخور بوساطة:',
+                options: ['أشباه الجذور', 'الجذور الوتدية العميقة', 'الأوعية الخشبية', 'الدرنات الخشبية'],
+                answer: 0,
+                exp: 'أشباه الجذور تراكيب شبيهة بالشعيرات تثبت النبات وتساعد في امتصاص الماء والأملاح دون أن تكون جذوراً وعائية حقيقية.'
+              },
+              {
+                lesson: 'النباتات اللاوعائية',
+                q: 'في دورة حياة الحزازيات، ينمو الطور البوغي معتمداً غالباً على:',
+                options: ['الطور المشيجي للحصول على الماء والغذاء', 'الأزهار الحشرية', 'الجذور المتعمقة', 'الثمار اللحمية'],
+                answer: 0,
+                exp: 'في الحزازيات يظل الطور البوغي متصلاً بالطور المشيجي ومعتمداً عليه جزئياً أو كلياً في التغذية.'
+              },
+              {
+                lesson: 'النباتات اللاوعائية',
+                q: 'أي النباتات التالية يُعد من النباتات اللاوعائية؟',
+                options: ['الحزازيات والحشائش الكبدية والحشائش القرنفلية', 'الصنوبر والعرعر', 'السرخسيات والذيل الحصان', 'التفاح والقمح'],
+                answer: 0,
+                exp: 'تشمل النباتات اللاوعائية الحزازيات والحشائش الكبدية والحشائش القرنفلية.'
+              },
+              {
+                lesson: 'النباتات الوعائية',
+                q: 'تتميز النباتات الوعائية بوجود نسيج الخشب الذي ينقل:',
+                options: ['الماء والأملاح المعدنية من الجذور إلى الأوراق', 'السكريات والغذاء العضوي من الأوراق إلى بقية الأجزاء', 'الأكسجين فقط عبر الجذور', 'حبوب اللقاح إلى المبيض'],
+                answer: 0,
+                exp: 'ينقل نسيج الخشب الماء والمواد الذائبة من الجذور نحو الأعلى، بينما ينقل اللحاء الغذاء الناتج عن البناء الضوئي.'
+              },
+              {
+                lesson: 'النباتات الوعائية',
+                q: 'السرخسيات (مثل ذيل الحصان والسرخس) تُعد من النباتات الوعائية:',
+                options: ['اللابذرية التي تتكاثر بالأبواغ', 'معراة البذور التي تنتج مخاريط', 'مغطاة البذور التي تنتج أزهاراً', 'اللاوعائية'],
+                answer: 0,
+                exp: 'السرخسيات لها أنسجة وعائية لكنها لا تكون بذوراً وتنتشر بالأبواغ.'
+              },
+              {
+                lesson: 'النباتات الوعائية',
+                q: 'تساعد البذور النباتات البذرية على البقاء والانتشار لأن البذرة تحتوي على:',
+                options: ['جنيناً ومخزوناً غذائياً وغلافاً واقياً يحميها من الظروف غير الملائمة', 'أبواغاً عارية فقط', 'سوطاً للحركة السريعة', 'نواة واحدة بلا غذاء'],
+                answer: 0,
+                exp: 'تحمي أغلفة البذرة الجنين وتوفر له غذاءً مخزوناً حتى تصبح الظروف مناسبة للإنبات.'
+              },
+              {
+                lesson: 'النباتات الوعائية',
+                q: 'تُعد النباتات مغطاة البذور (الزهرية) الأكثر انتشاراً وتنوعاً بين النباتات لأنها تمتلك:',
+                options: ['أزهاراً وثماراً تحمي البذور وتساعد على انتشارها', 'عدم وجود أي أنسجة نقل', 'العيش في الماء فقط', 'غياب الكلوروفيل'],
+                answer: 0,
+                exp: 'تتميز مغطاة البذور بوجود الأزهار والثمار التي تسهم في التلقيح ونشر البذور بفعالية.'
+              },
+              {
+                lesson: 'النباتات الوعائية',
+                q: 'تُصنف النباتات مغطاة البذور تقليدياً إلى نباتات ذوات فلقة واحدة وذوات فلقتين بناءً على:',
+                options: ['عدد الفلقات في البذرة وصفوف الأوراق وحزم الأوعية', 'لون الثمار', 'طول الساق فقط', 'وجود الكلوروفيل'],
+                answer: 0,
+                exp: 'تختلف ذوات الفلقة الواحدة عن ذوات الفلقتين في عدد الفلقات وتعرق الأوراق وترتيب الحزم الوعائية وأجزاء الزهرة.'
+              }
+            ]
+          },
+          {
+            id: 'b22_c4',
+            title: 'الفصل 4: تركيب النبات ووظائفه',
+            lessons: ['خلايا النبات وأنسجته', 'هرمونات النبات واستجاباته'],
+            questions: [
+              {
+                lesson: 'خلايا النبات وأنسجته',
+                q: 'الخلايا النباتية المسؤولة عن فتح وإغلاق الثغور لتنظيم تبادل الغازات وفقد الماء هي:',
+                options: ['الخلايا المرافقة', 'الخلايا الحارسة', 'الخلايا الإسكلرنشيمية', 'الوعائية الخشبية'],
+                answer: 1,
+                exp: 'تتحكم الخلايا الحارسة في حجم فتحة الثغر؛ فعندما تمتلئ بالماء تنتفخ فينفتح الثغر، وعندما تفقد الماء ينغلق.'
+              },
+              {
+                lesson: 'هرمونات النبات واستجاباته',
+                q: 'الهرمون النباتي الغازي المسؤول عن نضج الثمار وتساقط الأوراق هو:',
+                options: ['الأكسين', 'الإيثيلين', 'الجبرلين', 'السايتوكاينين'],
+                answer: 1,
+                exp: 'الإيثيلين هرمون نباتي غازي يسرّع نضج الثمار ويساعد في انفصال الأوراق والثمار الناضجة.'
+              },
+              {
+                lesson: 'خلايا النبات وأنسجته',
+                q: 'تُعد الأنسجة المولدة (الإنشائية) في النبات مسؤولة عن:',
+                options: ['انقسام الخلايا المستمر لإنتاج خلايا جديدة ونمو النبات', 'تخزين الزيوت فقط', 'إفراز الهرمونات الحيوانية', 'نقل الدم'],
+                answer: 0,
+                exp: 'توجد الأنسجة المولدة في القمم النامية والبراعم والكمبيوم لتوفير خلايا جديدة للنمو الطولي والعرضي.'
+              },
+              {
+                lesson: 'خلايا النبات وأنسجته',
+                q: 'الخلايا النباتية ذات الجدر السميكة المدعمة باللجنين والتي تعطي دعامة وقوة ميكانيكية عالية حتى بعد نضجها هي الخلايا:',
+                options: ['الإسكلرنشيمية', 'البارنشيمية الحية', 'الحارسة فقط', 'المرافقة للثغور'],
+                answer: 0,
+                exp: 'تتميز الخلايا الإسكلرنشيمية بجدر سميكة مكونة من السليلوز واللجنين وتدعم أجزاء النبات.'
+              },
+              {
+                lesson: 'خلايا النبات وأنسجته',
+                q: 'تُعد الخلايا البارنشيمية أكثر أنواع الخلايا النباتية شيوعاً وتشارك في:',
+                options: ['البناء الضوئي والتخزين وتبادل الغازات والترميم', 'تكوين الخشب الميت فقط', 'إنتاج الشمع الخارجي فقط', 'إغلاق الثغور دون تغير'],
+                answer: 0,
+                exp: 'الخلايا البارنشيمية حية ومرنة وتؤدي وظائف متعددة كالتخزين والتمثيل الضوئي إذا احتوت على بلاستيدات.'
+              },
+              {
+                lesson: 'خلايا النبات وأنسجته',
+                q: 'تغطي الطبقة الخارجية للنبات (البشرة) غالباً طبقة شمعية تُسمى الكيوتيكل لتقليل:',
+                options: ['فقدان الماء بالنتح وحماية الأنسجة الداخلية', 'امتصاص الضوء المرئي كلياً', 'دخول ثاني أكسيد الكربون عبر الثغور دائماً', 'نمو البراعم'],
+                answer: 0,
+                exp: 'الكيوتيكل طبقة شمعية تحد من تبخر الماء الزائد من سطح الورقة والساق.'
+              },
+              {
+                lesson: 'خلايا النبات وأنسجته',
+                q: 'تتكون أنابيب اللحاء في النباتات الزهرية من عناصر أنبوبية غربالية وخلايا مرافقة تساعد في:',
+                options: ['نقل المواد الغذائية العضوية الذائبة مثل السكروز', 'نقل الماء من الجذور فقط', 'تثبيت النيتروجين من الهواء', 'إنتاج البذور'],
+                answer: 0,
+                exp: 'ينقل اللحاء نواتج البناء الضوئي وتدعم الخلايا المرافقة الأعضاء الأنبوبية الغربالية.'
+              },
+              {
+                lesson: 'هرمونات النبات واستجاباته',
+                q: 'يؤدي تراكم الأكسين في الجانب المظلل من الساق المعرضة للضوء من جانب واحد إلى:',
+                options: ['استطالة خلايا الجانب المظلل أكثر من الجانب المضيء فانحناء الساق نحو الضوء', 'موت خلايا الجانب المظلل', 'توقف نمو الساق كلياً', 'سقوط الجذور'],
+                answer: 0,
+                exp: 'في الانتحاء الضوئي الموجب للساق، يتركز الأكسين في الجانب البعيد عن الضوء فيزيد استطالة خلاياه فينحني الساق نحو الضوء.'
+              },
+              {
+                lesson: 'هرمونات النبات واستجاباته',
+                q: 'استجابة نمو النبات للجاذبية الأرضية بحيث تنمو الجذور نحو الأسفل غالباً تُسمى:',
+                options: ['الانتحاء الأرضي الموجب (للجذور)', 'الانتحاء اللمسي السالب', 'الانتحاء الضوئي السالب للجذور فقط', 'السبات الشتوي'],
+                answer: 0,
+                exp: 'تُظهر الجذور انتحاءً أرضياً موجباً باتجاه الجاذبية، بينما تميل السيقان للانتحاء الأرضي السالب نحو الأعلى.'
+              },
+              {
+                lesson: 'هرمونات النبات واستجاباته',
+                q: 'استجابة النبات للملامسة الفيزيائية مثل التفاف محلاق نبات متسلق حول دعامة تُسمى:',
+                options: ['الانتحاء اللمسي', 'الانتحاء الكيميائي', 'الانتحاء المائي', 'الانتحاء الحراري'],
+                answer: 0,
+                exp: 'الانتحاء اللمسي استجابة نباتية للمس أو الاحتكاك كما في المحاليق المتسلقة.'
+              },
+              {
+                lesson: 'هرمونات النبات واستجاباته',
+                q: 'يساعد هرمون الجبرلين في:',
+                options: ['استطالة السيقان وكسر كمون البذور وتحفيز إنباتها', 'تسريع سقوط الأوراق في الخريف', 'إغلاق الثغور عند الجفاف فقط', 'منع نمو الثمار'],
+                answer: 0,
+                exp: 'تعمل الجبرلينات على استطالة الخلايا والسيقان وتحفيز إنبات البذور.'
+              },
+              {
+                lesson: 'هرمونات النبات واستجاباته',
+                q: 'يساعد حمض الأبسيسيك (ABA) في:',
+                options: ['إبقاء البذور في حالة كمون وإغلاق الثغور في أوقات الإجهاد المائي', 'تسريع نضج الثمار بسرعة فائقة', 'زيادة طول الساق بشكل مفرط', 'فتح الثغور في الظلام الدامس'],
+                answer: 0,
+                exp: 'يرتبط حمض الأبسيسيك بفترات الكمون وحماية النبات أثناء الجفاف.'
+              }
+            ]
+          },
+          {
+            id: 'b22_c5',
+            title: 'الفصل 5: التكاثر في النباتات الزهرية',
+            lessons: ['الأزهار', 'النباتات الزهرية'],
+            questions: [
+              {
+                lesson: 'الأزهار',
+                q: 'في تركيب الزهرة الموضح بالشكل، يتكون عضو التأنيث (الكربلة / المدقة) من:',
+                svg: `<svg width="240" height="140" viewBox="0 0 240 140" xmlns="http://www.w3.org/2000/svg">
+                  <ellipse cx="120" cy="95" rx="22" ry="18" fill="#bae6fd" stroke="#1e3a8a" stroke-width="2"/>
+                  <rect x="115" y="45" width="10" height="35" fill="#e0f2fe" stroke="#1e3a8a" stroke-width="2"/>
+                  <ellipse cx="120" cy="40" rx="14" ry="7" fill="#0284c7"/>
+                  <text x="180" y="43" font-size="10" fill="#0c2340" font-family="Cairo">الميسم</text>
+                  <text x="180" y="65" font-size="10" fill="#0c2340" font-family="Cairo">القلم</text>
+                  <text x="180" y="98" font-size="10" fill="#0c2340" font-family="Cairo">المبيض</text>
+                </svg>`,
+                caption: 'أجزاء الكربلة في الزهرة',
+                options: ['المتك والخيط والسبلة', 'الميسم والقلم والمبيض', 'البتلة والكأس والحبوب', 'السداة والخيط والمتك'],
+                answer: 1,
+                exp: 'تتكون الكربلة (عضو التأنيث في الزهرة) من الميسم الذي يستقبل حبوب اللقاح، والقلم، والمبيض الذي يحوي البويضات.'
+              },
+              {
+                lesson: 'النباتات الزهرية',
+                q: 'تُسمى النباتات التي تبقى في حالة كمون أو لا تنبت لعدة سنوات حتى تتوفر الظروف الملائمة بـ:',
+                options: ['النباتات الحولية', 'النباتات ذات الحولين', 'النباتات المعمرة', 'النباتات اللاوعائية'],
+                answer: 2,
+                exp: 'النباتات المعمرة تعيش لسنوات عديدة وقد تبقى بذورها أو أجزاء منها كامنة حتى تتحسن الظروف البيئية.'
+              },
+              {
+                lesson: 'الأزهار',
+                q: 'تُعد السداة عضو التذكير في الزهرة وتتكون من:',
+                options: ['المتك والخيط', 'الميسم والقلم', 'السبلة والبتلة', 'المبيض والبويضة'],
+                answer: 0,
+                exp: 'تتكون السداة من المتك الذي ينتج حبوب اللقاح والخيط الذي يحمل المتك.'
+              },
+              {
+                lesson: 'الأزهار',
+                q: 'تجذب البتلات الملونة في كثير من الأزهار الملقحات مثل الحشرات والطيور لتسهيل:',
+                options: ['عملية التلقيح ونقل حبوب اللقاح', 'امتصاص الماء من التربة', 'تكوين السليلوز', 'التنفس الخلوي'],
+                answer: 0,
+                exp: 'تساعد ألوان البتلات وروائحها في جذب الملقحات الحيوانية إلى الزهرة.'
+              },
+              {
+                lesson: 'الأزهار',
+                q: 'تحيط السبلات بالبرعم الزهري قبل تفتحه وتعمل على:',
+                options: ['حماية الأجزاء الداخلية للزهرة أثناء نموها', 'إنتاج حبوب اللقاح', 'تخزين البذور الناضجة', 'امتصاص النيتروجين'],
+                answer: 0,
+                exp: 'تشكل السبلات غالباً الكأس الذي يغلف البرعم الزهري ويحميه.'
+              },
+              {
+                lesson: 'الأزهار',
+                q: 'تتكون حبوب اللقاح داخل:',
+                options: ['المتك', 'المبيض', 'القلم', 'السبلة'],
+                answer: 0,
+                exp: 'ينتج المتك حبوب اللقاح التي تحتوي على الخلايا المولدة للأمشاج الذكرية.'
+              },
+              {
+                lesson: 'الأزهار',
+                q: 'الزهرة التي تحتوي على الأسدية والكرابل والسبلات والبتلات معاً تُسمى زهرة:',
+                options: ['كاملة (تامة)', 'ناقصة', 'مذكرة فقط', 'مؤنثة فقط'],
+                answer: 0,
+                exp: 'الزهرة الكاملة تضم جميع الأجزاء الزهرية الأربعة الرئيسية: السبلات، البتلات، الأسدية، والكرابل.'
+              },
+              {
+                lesson: 'النباتات الزهرية',
+                q: 'في النباتات الزهرية، يحدث الإخصاب المزدوج حيث تندمج إحدى النواتين الذكريتين مع البويضة لتكوين الزيجوت وتندمج الأخرى مع النواتين القطبيتين لتكوين:',
+                options: ['نسيج الإندوسبيرم المغذي للجنين', 'السبلة الخضراء', 'الخشب الثانوي', 'الكلوروفيل'],
+                answer: 0,
+                exp: 'الإخصاب المزدوج سمة مميزة لمغطاة البذور ينتج عنه الزيجوت (2n) والإندوسبيرم (3n) الذي يغذي الجنين.'
+              },
+              {
+                lesson: 'النباتات الزهرية',
+                q: 'تتكون الثمرة في النباتات الزهرية غالباً من:',
+                options: ['المبيض بعد الإخصاب ونضجه لحماية البذور ومساعدة انتشارها', 'البتلة الملونة فقط', 'الخيط والسداة', 'الجذر الهوائي'],
+                answer: 0,
+                exp: 'ينمو جدار المبيض ويتحول عادةً إلى ثمرة تحيط بالبذور وتحميها.'
+              },
+              {
+                lesson: 'النباتات الزهرية',
+                q: 'تُعد الرياح والحيوانات والماء والماء الجارية من وسائل:',
+                options: ['انتشار البذور والثمار وتلقيح الأزهار', 'البناء الضوئي', 'النسخ الوراثي', 'الانقسام المنصف'],
+                answer: 0,
+                exp: 'تتنوع وسائل انتشار البذور والثمار بحسب تكيفاتها مثل الأجنحة أو الخطاطيف أو الطعم الجذاب للحيوانات.'
+              },
+              {
+                lesson: 'النباتات الزهرية',
+                q: 'النباتات الحولية تكمل دورة حياتها (من الإنبات إلى إنتاج البذور والموت) خلال:',
+                options: ['موسم نمو واحد أو سنة واحدة', 'سنتين متتاليتين', 'عشرات السنين', 'قرن كامل'],
+                answer: 0,
+                exp: 'تعيش النباتات الحولية وتكمل دورة حياتها خلال موسم واحد أو سنة.'
+              },
+              {
+                lesson: 'النباتات الزهرية',
+                q: 'تتميز نباتات ذوات الفلقة الواحدة غالباً بأن حزمها الوعائية في الساق تكون:',
+                options: ['مبعثرة ومنتشرة في النسيج الأساسي', 'مرتبة في حلقة منتظمة واحدة فقط', 'خالية من اللحاء', 'موجودة في الأزهار فقط'],
+                answer: 0,
+                exp: 'في سيقان ذوات الفلقة الواحدة تتوزع الحزم الوعائية مبعثرة، بينما تترتب في حلقة في ذوات الفلقتين.'
+              }
+            ]
+          },
+          {
+            id: 'b22_c6',
+            title: 'الفصل 6: الوراثة الجزيئية',
+            lessons: ['المادة الوراثية DNA', 'تضاعف DNA ونسخ RNA'],
+            questions: [
+              {
+                lesson: 'المادة الوراثية DNA',
+                q: 'إذا احتوت عينة من DNA على 20% من قاعدة الجوانين (G)، فكم تبلغ نسبة قاعدة الأدينين (A) فيها؟',
+                options: ['20%', '30%', '40%', '60%'],
+                answer: 1,
+                exp: 'بحسب قاعدة تشارجاف: G = C = 20% (مجموعهما 40%)، والباقي 60% موزع بالتساوي بين A و T، فتكون نسبة A = 30%.'
+              },
+              {
+                lesson: 'تضاعف DNA ونسخ RNA',
+                q: 'العملية التي تُقرأ فيها شفرة mRNA على الرايبوسوم لبناء سلسلة عديد الببتيد تُسمى:',
+                options: ['التضاعف', 'النسخ', 'الترجمة', 'الطفرة'],
+                answer: 2,
+                exp: 'الترجمة هي المرحلة التي تُترجم فيها الكودونات الموجودة على mRNA بمساعدة tRNA والرايبوسوم إلى أحماض أمينية مكونة بروتيناً.'
+              },
+              {
+                lesson: 'المادة الوراثية DNA',
+                q: 'تتكون وحدة بناء الحمض النووي DNA (النيوكليوتيدة) من:',
+                options: ['مجموعة فوسفات، وسكر خماسي (ديوكسي ريبوز)، وقاعدة نيتروجينية', 'حمض أميني ومجموعة كربوكسيل فقط', 'دهن ثلاثي وجلسرين', 'سكر سداسي وقاعدة كبريتية'],
+                answer: 0,
+                exp: 'كل نيوكليوتيدة في DNA تتكون من سكر ديوكسي ريبوز ومجموعة فوسفات وواحدة من أربع قواعد نيتروجينية.'
+              },
+              {
+                lesson: 'المادة الوراثية DNA',
+                q: 'في جزيء DNA المزدوج، ترتبط قاعدة الأدينين (A) دائماً بالقاعدة:',
+                options: ['الثايمين (T) برابطتين هيدروجينيتين', 'الجوانين (G) بثلاث روابط', 'السايتوسين (C) برابطة واحدة', 'اليوراسيل (U)'],
+                answer: 0,
+                exp: 'وفق ازدواج القواعد المتكاملة في DNA، يقابل A القاعدة T ويقابل G القاعدة C.'
+              },
+              {
+                lesson: 'المادة الوراثية DNA',
+                q: 'يرتبط الجوانين (G) بالسايتوسين (C) في شريطي DNA المتقابلين بـ:',
+                options: ['ثلاث روابط هيدروجينية', 'رابطة تساهمية واحدة', 'رابطتين هيدروجينيتين فقط', 'لا توجد روابط بينهما'],
+                answer: 0,
+                exp: 'ترتبط G مع C بثلاث روابط هيدروجينية بينما يرتبط A مع T برابطتين هيدروجينيتين.'
+              },
+              {
+                lesson: 'المادة الوراثية DNA',
+                q: 'تكون سلسلتي DNA المزدوج متعاكستين في الاتجاه حيث تقابل نهاية \'5 في سلسلة:',
+                options: ['نهاية \'3 في السلسلة المقابلة', 'نهاية \'5 أخرى', 'مجموعة فوسفات حرة فقط', 'ذرة هيدروجين منفردة'],
+                answer: 0,
+                exp: 'شريطا DNA متوازيان متعاكسا الاتجاه (\'5 إلى \'3 مقابل \'3 إلى \'5).'
+              },
+              {
+                lesson: 'المادة الوراثية DNA',
+                q: 'تُعد تجربة أفيري وماكلويد وماكارثي وهرشي وتشيس دليلاً على أن:',
+                options: ['DNA هو المادة الوراثية المسؤولة عن نقل الصفات', 'البروتين وحده هو المادة الوراثية', 'الدهون تحمل الشفرة الوراثية', 'النشا يحدد الصفات'],
+                answer: 0,
+                exp: 'أثبتت تجارب التحول البكتيري وتجارب الفيروسات الملقمة أن DNA هو المادة الوراثية.'
+              },
+              {
+                lesson: 'تضاعف DNA ونسخ RNA',
+                q: 'الإنزيم المسؤول عن فك التفاف سلسلتي DNA وكسر الروابط الهيدروجينية بين القواعد أثناء التضاعف هو:',
+                options: ['إنزيم الهليكيز (فك الالتواء)', 'إنزيم الأميليز', 'إنزيم اللايبيز', 'البيبسين'],
+                answer: 0,
+                exp: 'يفصل إنزيم الهليكيز شريطي DNA لتمهيد بناء شريطين جديدين مكملين.'
+              },
+              {
+                lesson: 'تضاعف DNA ونسخ RNA',
+                q: 'الإنزيم الذي يضيف النيوكليوتيدات الجديدة لبناء شريط DNA جديد مكمل للقالب الأصلي هو:',
+                options: ['إنزيم بلمرة DNA', 'إنزيم النسخ العكسي فقط', 'إنزيم الكاتاليز', 'الريبونوكليز'],
+                answer: 0,
+                exp: 'يقوم بلمرة DNA بإضافة النيوكليوتيدات المتكاملة وفق تسلسل الشريط القالب.'
+              },
+              {
+                lesson: 'تضاعف DNA ونسخ RNA',
+                q: 'يختلف RNA عن DNA في أنه يحتوي على سكر الرايبوز وقاعدة:',
+                options: ['اليوراسيل (U) بدلاً من الثايمين (T)', 'الثايمين (T) بدلاً من الأدينين', 'الجلوكوز بدلاً من الرايبوز', 'الكايتين'],
+                answer: 0,
+                exp: 'يستخدم RNA قاعدة اليوراسيل (U) لتتكامل مع الأدينين (A) بدلاً من الثايمين (T).'
+              },
+              {
+                lesson: 'تضاعف DNA ونسخ RNA',
+                q: 'تُسمى المجموعة المكونة من ثلاث قواعد نيتروجينية متتالية على mRNA وتشفر لحمض أميني أو إشارة:',
+                options: ['كودوناً', 'أليلاً', 'كروموسوماً', 'نيوكليوسومة'],
+                answer: 0,
+                exp: 'الكودون ثلاثية من النيوكليوتيدات على mRNA تحدد حمضاً أمينياً معيناً أو إشارة بدء أو توقف.'
+              },
+              {
+                lesson: 'تضاعف DNA ونسخ RNA',
+                q: 'أثناء النسخ، يُصنع شريط mRNA انطلاقاً من قالب DNA بمساعدة إنزيم:',
+                options: ['بلمرة RNA', 'بلمرة الدهون', 'الهليكيز فقط', 'التخمر'],
+                answer: 0,
+                exp: 'يرتبط إنزيم بلمرة RNA بالمحفز على DNA ويبني شريط RNA مكملاً للشريط القالب.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'eco',
+        num: '04',
+        title: 'علم البيئة',
+        desc: 'مبادئ علم البيئة، المجتمعات الحيوية، علم بيئة الجماعات، التنوع الحيوي، وسلوك الحيوان.',
+        chapters: [
+          {
+            id: 'eco_c1',
+            title: 'الفصل 1: مبادئ علم البيئة',
+            lessons: ['المخلوقات الحية وعلاقاتها المتبادلة', 'انتقال الطاقة في النظام البيئي'],
+            questions: [
+              {
+                lesson: 'انتقال الطاقة في النظام البيئي',
+                q: 'وفق قاعدة الـ 10% في هرم الطاقة، إذا كانت الطاقة في مستوى المنتجات 5000 كيلو كالوري، فكم تصل إلى المستهلك الأولي؟',
+                svg: `<svg width="240" height="130" viewBox="0 0 240 130" xmlns="http://www.w3.org/2000/svg">
+                  <polygon points="120,15 55,115 185,115" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                  <line x1="77" y1="82" x2="163" y2="82" stroke="#0284c7" stroke-width="1.5"/>
+                  <line x1="98" y1="48" x2="142" y2="48" stroke="#0284c7" stroke-width="1.5"/>
+                  <text x="120" y="103" font-size="10" fill="#0c2340" text-anchor="middle" font-family="Cairo">المنتجات (5000)</text>
+                  <text x="120" y="70" font-size="10" fill="#0c2340" text-anchor="middle" font-family="Cairo">مستهلك أولي (؟)</text>
+                  <text x="120" y="38" font-size="10" fill="#0c2340" text-anchor="middle" font-family="Cairo">مستهلك ثانوي</text>
+                </svg>`,
+                caption: 'انتقال الطاقة بين المستويات الغذائية',
+                options: ['500 كيلو كالوري', '50 كيلو كالوري', '5000 كيلو كالوري', '5 كيلو كالوري'],
+                answer: 0,
+                exp: 'ينتقل 10% فقط من الطاقة من مستوى غذائي إلى المستوى الأعلى مباشرة: 5000 × 0.10 = 500 كيلو كالوري للمستهلك الأولي.'
+              },
+              {
+                lesson: 'المخلوقات الحية وعلاقاتها المتبادلة',
+                q: 'العلاقة بين البكتيريا التي تعيش في أمعاء الإنسان وتنتج فيتامين K وتستفيد من الغذاء والمأوى هي:',
+                options: ['التقايض', 'التعايش', 'التطفل', 'الافتراس'],
+                answer: 0,
+                exp: 'التقايض علاقة يستفيد فيها كلا المخلوقين الحيّين؛ فالإنسان يحصل على فيتامين K والبكتيريا تحصل على بيئة وغذاء.'
+              },
+              {
+                lesson: 'المخلوقات الحية وعلاقاتها المتبادلة',
+                q: 'المخلوقات التي تصنع غذاءها بنفسها باستخدام الطاقة الضوئية أو الكيميائية تُسمى:',
+                options: ['ذاتية التغذية (المنتجات)', 'المستهلكات الأولية', 'المحللات', 'الطفيليات'],
+                answer: 0,
+                exp: 'المنتجات مثل النباتات والطحالب وبعض البكتيريا توفر الطاقة لبقية المخلوقات في النظام البيئي.'
+              },
+              {
+                lesson: 'المخلوقات الحية وعلاقاتها المتبادلة',
+                q: 'المخلوقات الحية التي تحصل على غذائها بتحليل المخلوقات الميتة والفضلات العضوية تُسمى:',
+                options: ['المحللات', 'المنتجات الضوئية', 'العواشب', 'المفترسات العليا'],
+                answer: 0,
+                exp: 'تعمل المحللات كالفطريات وبعض البكتيريا على تحليل المواد المعقدة وإعادة تدوير العناصر.'
+              },
+              {
+                lesson: 'المخلوقات الحية وعلاقاتها المتبادلة',
+                q: 'في العلاقة التطفلية، يستفيد الطفيل بينما:',
+                options: ['يتضرر العائل غالباً دون أن يُقتل فوراً في العادة', 'يستفيد العائل بنفس القدر', 'يتضرر كلاهما بالتساوي', 'لا يتأثر أي منهما'],
+                answer: 0,
+                exp: 'التطفل علاقة يستفيد فيها مخلوق حي (الطفيل) على حساب آخر (العائل) الذي يتضرر.'
+              },
+              {
+                lesson: 'المخلوقات الحية وعلاقاتها المتبادلة',
+                q: 'العلاقة التي يستفيد فيها أحد المخلوقين ولا يستفيد الآخر ولا يتضرر تُسمى:',
+                options: ['التعايش', 'التقايض', 'الافتراس', 'التنافس الشديد'],
+                answer: 0,
+                exp: 'في التعايش يحصل طرف على فائدة بينما لا يتأثر الطرف الآخر سلباً أو إيجاباً.'
+              },
+              {
+                lesson: 'المخلوقات الحية وعلاقاتها المتبادلة',
+                q: 'الموطن البيئي هو المكان الذي يعيش فيه المخلوق الحي، بينما يُقصد بالإطار البيئي:',
+                options: ['الدور أو نمط الحياة الذي يؤديه المخلوق الحي في بيئته وعلاقاته', 'درجة حرارة الهواء فقط', 'عمق المحيط فقط', 'عدد الأفراد فقط'],
+                answer: 0,
+                exp: 'يشمل الإطار البيئي كيفية حصول المخلوق على غذائه ومأواه وتفاعله مع العوامل الحيوية واللاحيوية.'
+              },
+              {
+                lesson: 'انتقال الطاقة في النظام البيئي',
+                q: 'السلسلة الغذائية تمثل:',
+                options: ['مساراً واحداً لانتقال الطاقة من مخلوق حي إلى آخر', 'جميع السلاسل الغذائية المتشابكة معاً', 'دورة الماء فقط', 'تكاثر النباتات'],
+                answer: 0,
+                exp: 'توضح السلسلة الغذائية انتقال الطاقة في خط متسلسل من منتج إلى مستهلكات ومحللات.'
+              },
+              {
+                lesson: 'انتقال الطاقة في النظام البيئي',
+                q: 'الشبكة الغذائية أدق في تمثيل النظام البيئي من السلسلة الغذائية لأنها توضح:',
+                options: ['تداخل وتعدد مسارات انتقال الطاقة والتغذية في النظام البيئي', 'مخلوقاً واحداً فقط', 'العوامل اللاحيوية دون كائنات', 'التربة الصخرية'],
+                answer: 0,
+                exp: 'تُظهر الشبكة الغذائية تعدد العلاقات الغذائية وتشابك السلاسل في المجتمع الحيوي.'
+              },
+              {
+                lesson: 'انتقال الطاقة في النظام البيئي',
+                q: 'يُفقد جزء كبير من الطاقة عند انتقالها من مستوى غذائي إلى آخر غالباً على شكل:',
+                options: ['حرارة تنطلق إلى البيئة أثناء العمليات الحيوية', 'ضوء مرئي', 'كتلة صخرية', 'معادن ثقيلة'],
+                answer: 0,
+                exp: 'تُفقد الطاقة في صورة حرارة نتيجة التنفس والعمليات الحيوية المختلفة فلا ينتقل سوى نحو 10% غالباً.'
+              },
+              {
+                lesson: 'انتقال الطاقة في النظام البيئي',
+                q: 'المخلوقات التي تتغذى مباشرة على المنتجات النباتية تُسمى:',
+                options: ['مستهلكات أولية (آكلات أعشاب)', 'مستهلكات ثانوية', 'محللات فقط', 'منتجات'],
+                answer: 0,
+                exp: 'المستهلك الأولي يتغذى على المنتجات مثل الأرنب أو الغزال الذي يتغذى على النباتات.'
+              },
+              {
+                lesson: 'انتقال الطاقة في النظام البيئي',
+                q: 'تتكون قاعدة أهرام الطاقة والكتلة الحيوية في الأنظمة البيئية المستقرة غالباً من:',
+                options: ['المنتجات', 'المستهلكات الثالثة', 'المفترسات القمية', 'الطفيليات'],
+                answer: 0,
+                exp: 'تبدأ الأهرام البيئية بالمنتجات لأنها المصدر الأساسي للطاقة والكتلة في النظام البيئي.'
+              }
+            ]
+          },
+          {
+            id: 'eco_c2',
+            title: 'الفصل 2: المجتمعات والمناطق الحيوية',
+            lessons: ['علم بيئة المجتمعات الحيوية', 'المناطق الحيوية البرية'],
+            questions: [
+              {
+                lesson: 'علم بيئة المجتمعات الحيوية',
+                q: 'العملية التي يحدث فيها تغير منظم ومتوقع في مجتمع حيوي بعد إزالة مجتمع حيوي مع بقاء التربة سليمة (مثل حريق غابة) هي:',
+                options: ['التعاقب الأولي', 'التعاقب الثانوي', 'التضخم الحيوي', 'الإثراء الغذائي'],
+                answer: 1,
+                exp: 'التعاقب الثانوي يحدث في منطقة كانت مأهولة بمخلوقات حية وتعرضت لاضطراب مع بقاء التربة موجودة، مما يجعله أسرع من الأولي.'
+              },
+              {
+                lesson: 'المناطق الحيوية البرية',
+                q: 'المنطقة الحيوية البرية التي تتميز بأعلى تنوع حيوي وأمطار غزيرة طوال العام وحرارة مرتفعة نسبياً هي:',
+                options: ['الغابات الاستوائية المطيرة', 'التندرا', 'التايجا (الغابات الشمالية)', 'الصحراء'],
+                answer: 0,
+                exp: 'الغابات الاستوائية المطيرة تتميز بمناخ دافئ وأمطار وفيرة طوال السنة مما يدعم أكبر تنوع من الأنواع.'
+              },
+              {
+                lesson: 'علم بيئة المجتمعات الحيوية',
+                q: 'العامل المحدد هو العامل الحيوي أو اللاحيوي الذي:',
+                options: ['يحدد نمو الجماعة أو تكاثرها أو توزيعها', 'يزيد عدد الأفراد بلا حدود دائماً', 'يلغي وجود العوامل البيئية الأخرى', 'يوجد في المختبر فقط'],
+                answer: 0,
+                exp: 'العامل المحدد مثل توفر الماء أو الضوء أو درجة الحرارة يضبط حدود انتشار ونمو المخلوقات.'
+              },
+              {
+                lesson: 'علم بيئة المجتمعات الحيوية',
+                q: 'تحدث عملية التعاقب الأولي في منطقة:',
+                options: ['لم يسبق أن احتوت على تربة أو مجتمع حيوي مثل الصخور الجرداء أو الحمم البركانية', 'تعرضت لحريق مع بقاء التربة', 'فيها غابة كاملة لم تتغير', 'تحتوي على مياه عذبة فقط'],
+                answer: 0,
+                exp: 'يبدأ التعاقب الأولي على سطح خالٍ من التربة وتعده الأنواع الرائدة مثل الأشنات لبدء تكون التربة.'
+              },
+              {
+                lesson: 'علم بيئة المجتمعات الحيوية',
+                q: 'الأنواع الرائدة هي أول المخلوقات الحية التي تستوطن منطقة جديدة في:',
+                options: ['التعاقب البيئي (خاصة الأولي)', 'ذروة الاستقرار النهائي فقط', 'المناطق القطبية المتجمدة بلا حياة', 'الفضاء'],
+                answer: 0,
+                exp: 'تستطيع الأنواع الرائدة تحمل الظروف القاسية وتبدأ بتعديل البيئة لتسمح باستيطان أنواع أخرى.'
+              },
+              {
+                lesson: 'علم بيئة المجتمعات الحيوية',
+                q: 'مجتمع الذروة هو مجتمع حيوي:',
+                options: ['مستقر نسبياً ويحدث فيه تغير طفيف في الأنواع مع ثبات الظروف', 'في بداية تكونه على صخر عارٍ', 'خالٍ من جميع النباتات', 'يتعرض لتدمير كلي كل يوم'],
+                answer: 0,
+                exp: 'يمثل مجتمع الذروة مرحلة متوازنة ومستقرة نسبياً في مسار التعاقب البيئي.'
+              },
+              {
+                lesson: 'علم بيئة المجتمعات الحيوية',
+                q: 'تُعد العوامل اللاحيوية في النظام البيئي مثل:',
+                options: ['درجة الحرارة والضوء والماء وملوحة التربة', 'الفطريات والمفترسات والأعشاب', 'البكتيريا والفيروسات', 'الحيوانات العاشبة'],
+                answer: 0,
+                exp: 'العوامل اللاحيوية هي المكونات غير الحية المؤثرة في البيئة كالحرارة والماء والضوء والتربة.'
+              },
+              {
+                lesson: 'المناطق الحيوية البرية',
+                q: 'تتميز منطقة التندرا بأنها:',
+                options: ['باردة جداً وتربتها متجمدة في العمق (التربة الصقيعية) ونباتاتها قصيرة', 'حارة وممطرة طوال العام بأشجار عملاقة', 'جافة جداً بأمطار نادرة وحرارة عالية نهاراً', 'غنية بالشعاب المرجانية'],
+                answer: 0,
+                exp: 'تقع التندرا في المناطق القطبية أو الجبال العالية وتتميز بتربة متجمدة عميقة وموسم نمو قصير.'
+              },
+              {
+                lesson: 'المناطق الحيوية البرية',
+                q: 'المنطقة الحيوية التي تسودها الأعشاب والنجيليات مع أمطار متوسطة وحرائق موسمية وصيف دافئ هي:',
+                options: ['المناطق العشبية (السافانا أو العشبية المعتدلة)', 'التندرا الجليدية', 'القمم الثلجية الدائمة', 'الأعماق البحرية المظلمة'],
+                answer: 0,
+                exp: 'تتميز المناطق العشبية بغطاء عشبي كثيف وقلة الأشجار الكبيرة بسبب الجفاف الموسمي أو الحرائق.'
+              },
+              {
+                lesson: 'المناطق الحيوية البرية',
+                q: 'تتكيف نباتات الصحراء مع شح الماء غالباً من خلال:',
+                options: ['أوراق إبرية أو شوكية وسيقان خازنة للماء وجذور ممتدة', 'أوراق عريضة رقيقة جداً تفقد الماء سريعاً', 'عدم وجود أي تكيفات', 'العيش مغمورة كلياً في الماء'],
+                answer: 0,
+                exp: 'تقلل أوراق الأشواك أو السطح الصغير من النتح وتساعد السيقان السميكة أو الجذور العميقة على الاحتفاظ بالماء.'
+              },
+              {
+                lesson: 'المناطق الحيوية البرية',
+                q: 'تُعد الغابات المعتدلة المتساقطة الأوراق متميزة بأن أشجارها:',
+                options: ['تفقد أوراقها في فصل الخريف استجابة لتغير الفصول وتوفر الطاقة', 'تبقى دائمة الخضرة بإبر شمعية طوال السنة', 'تنمو في الصحاري القاحلة', 'لا تحتوي على أي أشجار'],
+                answer: 0,
+                exp: 'تسقط الأشجار المتساقطة أوراقها في الخريف لتقليل فقدان الماء والنشاط الأيضي خلال الشتاء البارد.'
+              },
+              {
+                lesson: 'المناطق الحيوية البرية',
+                q: 'تعتمد المنطقة الحيوية البرية في تحديدها بشكل رئيسي على:',
+                options: ['المناخ (درجة الحرارة وهطول الأمطار) الذي يحدد المجتمعات الحيوية', 'اللغة السائدة', 'عدد السكان فقط', 'شكل الأرض المسطحة'],
+                answer: 0,
+                exp: 'يؤثر المناخ المتمثل في الحرارة والأمطار بقوة في نوع النباتات والحيوانات المميزة لكل منطقة حيوية.'
+              }
+            ]
+          },
+          {
+            id: 'eco_c3',
+            title: 'الفصل 3: علم بيئة الجماعات الحيوية',
+            lessons: ['ديناميكية الجماعة الحيوية', 'الجماعة البشرية'],
+            questions: [
+              {
+                lesson: 'ديناميكية الجماعة الحيوية',
+                q: 'في منحنى النمو النسبي للجماعة (شكل S)، يبدأ نمو الجماعة بالتباطؤ والاستقرار عند اقتراب حجمها من:',
+                svg: `<svg width="250" height="130" viewBox="0 0 250 130" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="35" y1="110" x2="230" y2="110" stroke="#0c2340" stroke-width="2"/>
+                  <line x1="35" y1="15" x2="35" y2="110" stroke="#0c2340" stroke-width="2"/>
+                  <line x1="35" y1="30" x2="230" y2="30" stroke="#dc2626" stroke-dasharray="5,4" stroke-width="2"/>
+                  <path d="M35,105 Q100,105 125,65 T225,32" fill="none" stroke="#0284c7" stroke-width="3"/>
+                  <text x="150" y="23" font-size="10" fill="#dc2626" font-weight="bold" font-family="Cairo">القدرة الاستيعابية</text>
+                </svg>`,
+                caption: 'نمو الجماعة والقدرة الاستيعابية',
+                options: ['القدرة الاستيعابية', 'معدل المواليد الأقصى', 'النمو الأسي', 'الحد الأدنى للعوامل'],
+                answer: 0,
+                exp: 'القدرة الاستيعابية هي أقصى عدد من أفراد نوع معين يمكن للبيئة دعمه ومساعدته على العيش في ظل الموارد المتاحة.'
+              },
+              {
+                lesson: 'الجماعة البشرية',
+                q: 'عندما يكون معدل المواليد مساوياً لمعدل الوفيات في جماعة بشرية، فإن النمو السكاني يكون في حالة:',
+                options: ['نمو أسي متسارع', 'نمو صفري (ثبات)', 'انخفاض حاد', 'تضاعف سريع'],
+                answer: 1,
+                exp: 'يحدث النمو الصفري للجماعة عندما يتساوى معدل المواليد والهجرة الداخلية مع معدل الوفيات والهجرة الخارجية.'
+              },
+              {
+                lesson: 'ديناميكية الجماعة الحيوية',
+                q: 'الكثافة السكانية للجماعة الحيوية تُحسب عادةً بقسمة:',
+                options: ['عدد الأفراد على مساحة أو حجم محدد من البيئة', 'معدل المواليد على معدل الوفيات فقط', 'طول الحيوان على وزنه', 'عدد الأنواع على عدد القارات'],
+                answer: 0,
+                exp: 'الكثافة السكانية هي عدد أفراد النوع الواحد لكل وحدة مساحة أو حجم.'
+              },
+              {
+                lesson: 'ديناميكية الجماعة الحيوية',
+                q: 'توزيع الأفراد في جماعة حيوية على هيئة مجموعات أو تجمعات يُسمى توزيعاً:',
+                options: ['تكتلياً (تجمعياً)', 'منتظماً', 'عشوائياً تماماً', 'ثابتاً بلا حركة'],
+                answer: 0,
+                exp: 'التوزيع التكتلي هو الأكثر شيوعاً في الطبيعة بسبب تجمع الأفراد حول الموارد أو لأسباب اجتماعية وسلوكية.'
+              },
+              {
+                lesson: 'ديناميكية الجماعة الحيوية',
+                q: 'يحدث النمو الأسي للجماعة الحيوية غالباً عندما:',
+                options: ['تكون الموارد والغذاء والمكان متوفرة بكثرة وتقل المحددات البيئية', 'تصل الجماعة إلى أقصى قدرة استيعابية وتنفد الموارد', 'تزيد الوفيات بشكل كبير', 'تختفي النباتات'],
+                answer: 0,
+                exp: 'في النمو الأسي يتسارع حجم الجماعة لأن الأفراد يتكاثرون بوفرة دون قيود حادة في الموارد.'
+              },
+              {
+                lesson: 'ديناميكية الجماعة الحيوية',
+                q: 'العوامل المعتمدة على الكثافة تؤثر في الجماعة بشكل أكبر كلما:',
+                options: ['زادت كثافة الأفراد مثل التنافس على الغذاء أو انتشار الأمراض', 'اختفت الجماعة كلياً', 'كانت الكثافة صفراً', 'تغير لون السماء'],
+                answer: 0,
+                exp: 'تزداد حدة عوامل مثل التنافس والافتراس والأمراض المعدية مع ارتفاع كثافة الجماعة.'
+              },
+              {
+                lesson: 'ديناميكية الجماعة الحيوية',
+                q: 'تُعد الكوارث الطبيعية كالحرائق والفيضانات المفاجئة من العوامل:',
+                options: ['المستقلة عن الكثافة', 'المعتمدة على الكثافة فقط', 'الوراثية الداخلية', 'السلوكية الفردية'],
+                answer: 0,
+                exp: 'تؤثر العوامل المستقلة عن الكثافة في الجماعة بغض النظر عن كثافتها أو عدد أفرادها.'
+              },
+              {
+                lesson: 'الجماعة البشرية',
+                q: 'دراسة حجم الجماعات البشرية وكثافتها وتوزيعها وحركتها ومعدلات المواليد والوفيات تُسمى:',
+                options: ['علم السكان (الديموغرافيا)', 'علم الفيروسات', 'علم التصنيف النباتي', 'علم الأجنة المقارن'],
+                answer: 0,
+                exp: 'الديموغرافيا علم يدرس خصائص السكان البشرية وتغيراتها عبر الزمن.'
+              },
+              {
+                lesson: 'الجماعة البشرية',
+                q: 'التحول السكاني هو انتقال المجتمع من:',
+                options: ['معدلات مرتفعة للمواليد والوفيات إلى معدلات منخفضة لكليهما', 'انخفاض المواليد إلى ارتفاع الوفيات الدائم', 'عدم وجود نمو إلى انقراض فوري', 'نمو صفري دائم منذ البداية'],
+                answer: 0,
+                exp: 'يرتبط التحول السكاني عادةً بتحسن الرعاية الصحية والتعليم والظروف الاقتصادية.'
+              },
+              {
+                lesson: 'الجماعة البشرية',
+                q: 'يشير التركيب العمري للسكان إلى:',
+                options: ['توزيع الأفراد حسب الفئات العمرية (صغار السن، سن العمل، كبار السن)', 'لون العيون فقط', 'متوسط درجات الحرارة', 'عدد المركبات'],
+                answer: 0,
+                exp: 'يساعد التركيب العمري في توقع النمو السكاني المستقبلي واحتياجات المجتمع من خدمات وتعليم ورعاية.'
+              },
+              {
+                lesson: 'الجماعة البشرية',
+                q: 'إذا كانت نسبة كبيرة من السكان في فئة صغار السن فإن ذلك يشير غالباً إلى:',
+                options: ['إمكانية استمرار نمو الجماعة السكانية في المستقبل القريب', 'تناقص حاد وفوري في عدد السكان', 'ثبات العدد للأبد', 'انعدام المواليد'],
+                answer: 0,
+                exp: 'عندما يدخل عدد كبير من صغار السن مرحلة الإنجاب تزداد احتمالية ارتفاع عدد المواليد ما لم تتغير المعدلات.'
+              },
+              {
+                lesson: 'الجماعة البشرية',
+                q: 'زيادة عدد السكان السريعة دون توازن مع الموارد قد تؤدي إلى:',
+                options: ['زيادة الضغط على الموارد الطبيعية والخدمات والبيئة', 'وفرة غير محدودة للمياه العذبة', 'اختفاء النفايات تلقائياً', 'زيادة مساحة الغابات دائماً'],
+                answer: 0,
+                exp: 'النمو السكاني المتسارع يزيد الطلب على الغذاء والماء والطاقة والمسكن مما يفرض تحديات بيئية وتنموية.'
+              }
+            ]
+          },
+          {
+            id: 'eco_c4',
+            title: 'الفصل 4: التنوع الحيوي والمحافظة عليه',
+            lessons: ['التنوع الحيوي', 'أخطار تواجه التنوع الحيوي'],
+            questions: [
+              {
+                lesson: 'أخطار تواجه التنوع الحيوي',
+                q: 'يُعد فقدان الموطن البيئي وتجزئته من أخطر العوامل المؤدية إلى:',
+                options: ['زيادة التنوع الوراثي', 'انقراض الأنواع وتناقص التنوع الحيوي', 'استقرار الشبكات الغذائية', 'زيادة القدرة الاستيعابية'],
+                answer: 1,
+                exp: 'فقدان الموطن البيئي وتجزئته يقلل مساحة المعيشة والتكاثر ويعزل الجماعات مما يزيد خطر الانقراض.'
+              },
+              {
+                lesson: 'التنوع الحيوي',
+                q: 'إدخال مخلوق حي غير أصيل إلى بيئة جديدة مما يسبب ضرراً للأنواع المحلية والنظام البيئي يُسمى:',
+                options: ['استخدام الموارد المستدامة', 'الأنواع الدخيلة (الغازية)', 'المعالجة الحيوية', 'الزيادة الحيوية'],
+                answer: 1,
+                exp: 'الأنواع الدخيلة قد تنافس الأنواع المحلية على الغذاء والمأوى أو تفترسها لعدم وجود مفترسات طبيعية لها في البيئة الجديدة.'
+              },
+              {
+                lesson: 'التنوع الحيوي',
+                q: 'يشمل التنوع الحيوي في المنهج ثلاثة مستويات رئيسية هي:',
+                options: ['التنوع الوراثي، وتنوع الأنواع، وتنوع النظم البيئية', 'تنوع الصخور، وتنوع المعادن، وتنوع الرياح', 'التنوع الحراري فقط', 'التنوع اللغوي'],
+                answer: 0,
+                exp: 'يتكون التنوع الحيوي من تنوع الجينات/الوراثة، وتنوع الأنواع في المجتمع، وتنوع النظم البيئية في المنطقة.'
+              },
+              {
+                lesson: 'التنوع الحيوي',
+                q: 'تزداد أهمية التنوع الوراثي داخل النوع الواحد لأنه يساعد الجماعة على:',
+                options: ['التكيف مع الأمراض والتغيرات البيئية وتقليل خطر الانقراض', 'فقدان القدرة على التغير', 'توحيد الصفات بشكل مطلق', 'إيقاف التكاثر'],
+                answer: 0,
+                exp: 'التنوع الوراثي يمنح بعض الأفراد صفات تساعدهم على البقاء عند حدوث مرض أو تغير بيئي مفاجئ.'
+              },
+              {
+                lesson: 'التنوع الحيوي',
+                q: 'الأنواع التي يكون لها أثر كبير في الحفاظ على توازن النظام البيئي وتنوعه مقارنة بعددها تُسمى:',
+                options: ['الأنواع المستهدفة / الأساسية (الأنواع الحجرية الأساس)', 'الأنواع المنقرضة فقط', 'الأنواع الدخيلة الضارة', 'الأنواع غير المؤثرة'],
+                answer: 0,
+                exp: 'إزالة النوع الأساسي قد تؤدي إلى تغيرات كبيرة أو انهيار في بنية المجتمع الحيوي.'
+              },
+              {
+                lesson: 'التنوع الحيوي',
+                q: 'تُعد المحميات الطبيعية والممرات البيئية التي تصل بين أجزاء الموطن من وسائل:',
+                options: ['حماية التنوع الحيوي والحفاظ على الأنواع', 'تدمير المواطن البيئية', 'نشر الملوثات', 'زيادة الصيد الجائر'],
+                answer: 0,
+                exp: 'تساعد المحميات والممرات البيئية في الحفاظ على المواطن وتقليل أثر تجزئة الموطن.'
+              },
+              {
+                lesson: 'التنوع الحيوي',
+                q: 'تُوفر النظم البيئية السليمة خدمات مهمة للإنسان مثل:',
+                options: ['تنقية الهواء والماء وتوفير الغذاء والأدوية وتنظيم المناخ', 'تدمير التربة الزراعية', 'نشر الأوبئة', 'استنزاف الأوزون'],
+                answer: 0,
+                exp: 'يعتمد الإنسان بشكل مباشر وغير مباشر على خدمات النظم البيئية لاستدامة حياته.'
+              },
+              {
+                lesson: 'أخطار تواجه التنوع الحيوي',
+                q: 'الاستغلال الجائر يعني:',
+                options: ['الصيد أو الجمع أو القطع المفرط للأنواع بمعدل أسرع من قدرتها على التعويض', 'حماية الأنواع المهددة بالانقراض', 'زراعة الأشجار المستدامة', 'مراقبة التنوع الحيوي علمياً'],
+                answer: 0,
+                exp: 'الاستغلال الجائر مثل الصيد الجائر أو قطع الأشجار المفرط يقلص أعداد الأنواع وقد يسبب انقراضها.'
+              },
+              {
+                lesson: 'أخطار تواجه التنوع الحيوي',
+                q: 'تُعد ظاهرة التضخم الحيوي زيادة تركيز بعض المواد السامة غير القابلة للتحلل مثل بعض المبيدات كلما:',
+                options: ['انتقلنا إلى مستويات غذائية أعلى في السلسلة الغذائية', 'اتجهنا نحو الأسفل نحو الشمس', 'زاد عدد الأمطار', 'انخفضت الحرارة'],
+                answer: 0,
+                exp: 'تتراكم المواد السامة في الأجسام وتزداد تركيزاً في المستهلكات العليا لأنها لا تتحلل أو تُطرح بسهولة.'
+              },
+              {
+                lesson: 'أخطار تواجه التنوع الحيوي',
+                q: 'يؤدي تلوث الماء والهواء والتربة إلى:',
+                options: ['الإضرار بصحة المخلوقات الحية واختلال التوازن البيئي', 'زيادة نقاء البحيرات تلقائياً', 'تحسين خصوبة جميع الأنواع', 'منع الانقراض'],
+                answer: 0,
+                exp: 'تضر الملوثات بالكائنات الحية وتغير خصائص المواطن مما يهدد التنوع الحيوي وصحة الإنسان.'
+              },
+              {
+                lesson: 'أخطار تواجه التنوع الحيوي',
+                q: 'تجزئة الموطن البيئي تقسم الموطن الكبير إلى أجزاء أصغر مما يؤدي إلى:',
+                options: ['عزل الجماعات وصعوبة حركة الحيوانات وتكاثرها وتقليل التنوع', 'اتساع الموطن دائماً', 'زيادة مساحات الغابات', 'تحسن الهجرة الحرة'],
+                answer: 0,
+                exp: 'تقلل التجزئة من مساحة الموائل المتصلة وتزيد الحواف البيئية مما يرفع تعرض الأنواع للخطر.'
+              },
+              {
+                lesson: 'أخطار تواجه التنوع الحيوي',
+                q: 'تُستخدم المعالجة الحيوية لاستعادة النظام البيئي الملوث عبر:',
+                options: ['استخدام مخلوقات حية (مثل البكتيريا أو النباتات) لإزالة السموم أو تحليلها', 'إضافة المزيد من المواد الكيميائية السامة', 'حرق التربة بالكامل', 'ردم البحار بالنفايات'],
+                answer: 0,
+                exp: 'توظف المعالجة الحيوية الكائنات الحية للمساعدة في تفكيك الملوثات وتنظيف المواقع المتضررة.'
+              }
+            ]
+          },
+          {
+            id: 'eco_c5',
+            title: 'الفصل 5: سلوك الحيوان',
+            lessons: ['السلوكات الأساسية', 'السلوكات البيئية'],
+            questions: [
+              {
+                lesson: 'السلوكات الأساسية',
+                q: 'توقف الحيوان عن الاستجابة لمثير متكرر لا يسبب له أذى ولا فائدة (مثل وقوف الطيور دون خوف من فزاعة ثابتة) يُسمى:',
+                options: ['التعود', 'التعلم الشرطي الكلاسيكي', 'السلوك المطبوع', 'السلوك الإدراكي'],
+                answer: 0,
+                exp: 'التعود تناقص أو توقف استجابة الحيوان لمثير متكرر لا ينتج عنه مكافأة أو عقاب.'
+              },
+              {
+                lesson: 'السلوكات البيئية',
+                q: 'قيام فرد من جماعة حيوية بسلوك يعرضه للخطر أو يقلل فرص بقائه لمساعدة أفراد آخرين من الجماعة يُسمى:',
+                options: ['سلوك الصراع', 'الإيثار', 'الهجرة', 'جمع الطعام'],
+                answer: 1,
+                exp: 'الإيثار سلوك يضحي فيه الحيوان بنفسه أو بموارده لمساعدة أقاربه أو أفراد جماعته مما يعزز بقاء الجينات المشتركة.'
+              },
+              {
+                lesson: 'السلوكات الأساسية',
+                q: 'السلوك الغريزي هو سلوك:',
+                options: ['يعتمد على الوراثة ولا يرتبط بالخبرة السابقة ويؤدى بالطريقة نفسها تقريباً عند الأفراد', 'يُكتسب بالتجربة والملاحظة فقط', 'يحدث بالصدفة دون وراثة', 'يظهر بعد التدريب الطويل فقط'],
+                answer: 0,
+                exp: 'السلوك الغريزي فطري وراثي مثل بناء العناكب لشبكاتها أو تغذية الصغار الغريزية.'
+              },
+              {
+                lesson: 'السلوكات الأساسية',
+                q: 'في التعلم الشرطي الكلاسيكي، يربط الحيوان بين:',
+                options: ['مثيرين مختلفين (مثل صوت جرس وطعام) فتصبح الاستجابة مرتبطة بالمثير الجديد', 'سلوكه ونتيجته (مكافأة أو عقاب) فقط', 'الوالدين في فترة مبكرة فقط', 'حل المشكلات الذهنية المعقدة'],
+                answer: 0,
+                exp: 'في الشرطي الكلاسيكي يقترن مثير محايد بمثير غير شرطي حتى يثير المحايد استجابة شرطية.'
+              },
+              {
+                lesson: 'السلوكات الأساسية',
+                q: 'التعلم الإجرائي الشرطي يعتمد على أن يتعلم الحيوان ربط سلوكه بـ:',
+                options: ['نتيجة هذا السلوك (مكافأة تعزز السلوك أو عقاب يضعفه)', 'لون السماء', 'حجم الصخور', 'درجة الملوحة'],
+                answer: 0,
+                exp: 'إذا أعقب السلوك مكافأة زاد احتمال تكراره، وإذا أعقبه عقاب قل احتمال حدوثه.'
+              },
+              {
+                lesson: 'السلوكات الأساسية',
+                q: 'السلوك المطبوع يحدث في فترة حرجة محددة من حياة الحيوان غالباً في صغره ويرتبط بـ:',
+                options: ['الارتباط بأول جسم متحرك يراه كالأم وتعلم متابعة حركتها', 'التزاوج الموسمي فقط', 'الهجرة الشتوية', 'جمع الرحيق'],
+                answer: 0,
+                exp: 'السلوك المطبوع يجمع بين الغريزة والتعلم في فترة زمنية مبكرة وحساسة.'
+              },
+              {
+                lesson: 'السلوكات الأساسية',
+                q: 'السلوك الإدراكي يتضمن قدرة الحيوان على:',
+                options: ['التفكير وحل المشكلات ومعالجة المعلومات واستخدام الخبرات في مواقف جديدة', 'التعود البسيط فقط', 'الاستجابة المنعكسة الفورية للألم', 'تغيير لون الجلد غريزياً'],
+                answer: 0,
+                exp: 'يُعد السلوك الإدراكي من أرقى أنماط السلوك ويظهر بوضوح في الرئيسيات والغرابيات مثلاً.'
+              },
+              {
+                lesson: 'السلوكات البيئية',
+                q: 'تُعد هجرة الطيور والحيوانات استجابة سلوكية موسمية للانتقال إلى أماكن أكثر ملاءمة من حيث:',
+                options: ['الغذاء ودرجة الحرارة ومواقع التكاثر', 'الضوضاء العالية', 'قلة الأكسجين', 'الظلام الدائم'],
+                answer: 0,
+                exp: 'تهاجر الكائنات غالباً هرباً من البرد أو الجفاف أو بحثاً عن وفرة الغذاء ومناطق آمنة للتكاثر.'
+              },
+              {
+                lesson: 'السلوكات البيئية',
+                q: 'تحديد منطقة النفوذ والدفاع عنها في الحيوانات يساعد في:',
+                options: ['تأمين الغذاء والمأوى وشريك التزاوج وتقليل التنافس المباشر العنيف', 'زيادة فقدان الطاقة بلا سبب', 'تدمير العش', 'منع التكاثر تماماً'],
+                answer: 0,
+                exp: 'يوفر تحديد منطقة النفوذ أفضلية للوصول إلى الموارد الأساسية للبقاء والتكاثر.'
+              },
+              {
+                lesson: 'السلوكات البيئية',
+                q: 'تتواصل الحيوانات بطرق متعددة منها الإشارات الكيميائية مثل:',
+                options: ['الفرمونات التي تفرزها بعض الحيوانات لجذب الجنس الآخر أو التحذير أو تحديد المسار', 'الأصوات الموسيقية البشرية', 'الأشعة السينية', 'الضوء الأبيض فقط'],
+                answer: 0,
+                exp: 'الفرمونات مواد كيميائية تفرزها الحيوانات وتؤثر في سلوك أفراد النوع نفسه.'
+              },
+              {
+                lesson: 'السلوكات البيئية',
+                q: 'سلوك الصراع يحدث عندما يتنافس فردان أو أكثر على مورد محدود مثل:',
+                options: ['الغذاء أو الماء أو المكان أو شريك التزاوج', 'الأكسجين الجوي النقي فقط', 'قلة الحركة', 'التحلل'],
+                answer: 0,
+                exp: 'يظهر سلوك الصراع أو التنافس لحسم السيطرة على مورد حيوي دون إلحاق ضرر مميت في كثير من الحالات.'
+              },
+              {
+                lesson: 'السلوكات البيئية',
+                q: 'سلوك جمع الطعام يهدف إلى الحصول على الغذاء بأسلوب يوازن بين:',
+                options: ['الطاقة المكتسبة من الغذاء والطاقة المبذولة والمخاطر أثناء البحث عنه', 'زيادة المخاطر دون فائدة', 'تجنب الغذاء تماماً', 'إهدار الطاقة'],
+                answer: 0,
+                exp: 'يسعى الحيوان للحصول على غذاء غني بالطاقة بأقل تكلفة ومخاطرة ممكنة.'
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    function safeGetStorage(key, fallback) {
+      try {
+        return localStorage.getItem(key);
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSetStorage(key, value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch (e) {}
+    }
+
+    let state = {
+      studentName: safeGetStorage('tahsili_bio_name', null) || 'الطالبة المتميزة',
+      completedChapters: JSON.parse(safeGetStorage('tahsili_bio_done', '{}') || '{}'),
+      currentCourseId: null,
+      currentChapterId: null,
+      currentQuestions: [],
+      currentIndex: 0,
+      userAnswers: [],
+      showOnlyWrong: false,
+      quizTitle: ''
+    };
+
+    function getTotalQuestions() {
+      return curriculum.reduce((acc, c) => acc + c.chapters.reduce((s, ch) => s + ch.questions.length, 0), 0);
+    }
+
+    function init() {
+      updateStudentUI();
+      renderCourses();
+      updateProgress();
+    }
+
+    function updateStudentUI() {
+      document.getElementById('headerStudentName').textContent = state.studentName;
+      document.getElementById('heroStudentName').textContent = state.studentName;
+      document.getElementById('certStudentName').textContent = state.studentName;
+    }
+
+    function openNameModal() {
+      document.getElementById('studentNameInput').value = state.studentName === 'الطالبة المتميزة' ? '' : state.studentName;
+      document.getElementById('nameModal').classList.add('active');
+    }
+
+    function closeNameModal() {
+      document.getElementById('nameModal').classList.remove('active');
+    }
+
+    function saveStudentName() {
+      const val = document.getElementById('studentNameInput').value.trim();
+      state.studentName = val || 'الطالبة المتميزة';
+      safeSetStorage('tahsili_bio_name', state.studentName);
+      updateStudentUI();
+      closeNameModal();
+    }
+
+    function updateProgress() {
+      const totalChapters = curriculum.reduce((acc, c) => acc + c.chapters.length, 0);
+      const doneCount = Object.keys(state.completedChapters).length;
+      const pct = Math.round((doneCount / totalChapters) * 100);
+      document.getElementById('completedCount').textContent = doneCount;
+      document.getElementById('totalQuestionsCount').textContent = getTotalQuestions();
+      document.getElementById('progressPercent').textContent = pct + '%';
+      document.getElementById('progressFill').style.width = pct + '%';
+    }
+
+    function renderCourses() {
+      const grid = document.getElementById('coursesGrid');
+      grid.innerHTML = curriculum.map(c => {
+        const qCount = c.chapters.reduce((s, ch) => s + ch.questions.length, 0);
+        return `
+          <div class="course-card" onclick="openCourse('${c.id}')">
+            <div>
+              <span class="course-num">${c.num}</span>
+              <h4>${c.title}</h4>
+              <p>${c.desc}</p>
+            </div>
+            <div class="course-meta">
+              <span>${c.chapters.length} فصول • ${qCount} سؤالاً</span>
+              <span>ابدئي التدريب ←</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function hideAllViews() {
+      ['homeView', 'chaptersView', 'quizView', 'resultsView'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+    }
+
+    function goHome() {
+      hideAllViews();
+      document.getElementById('homeView').classList.remove('hidden');
+      updateProgress();
+    }
+
+    function openCourse(courseId) {
+      state.currentCourseId = courseId;
+      const course = curriculum.find(c => c.id === courseId);
+      document.getElementById('courseTitleHeader').textContent = 'مقرر ' + course.title;
+      const list = document.getElementById('chaptersList');
+      list.innerHTML = course.chapters.map(ch => {
+        const isDone = !!state.completedChapters[ch.id];
+        return `
+          <div class="chapter-card">
+            <div class="chapter-head">
+              <h4>${ch.title}</h4>
+              <span class="status-pill ${isDone ? 'status-done' : 'status-pending'}">
+                ${isDone ? '✓ مكتمل (' + state.completedChapters[ch.id] + '%)' : 'جاهز للتدريب'}
+              </span>
+            </div>
+            <ul class="lessons-list">
+              ${ch.lessons.map(ls => `
+                <li class="lesson-item">
+                  <span>📖 ${ls}</span>
+                  <button class="lesson-btn" onclick="startQuiz('${courseId}', '${ch.id}', '${ls}')">تدريب الدرس</button>
+                </li>
+              `).join('')}
+            </ul>
+            <div class="chapter-actions">
+              <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="startQuiz('${courseId}', '${ch.id}', null)">
+                🎯 اختبار الفصل كاملاً (${ch.questions.length} أسئلة)
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      hideAllViews();
+      document.getElementById('chaptersView').classList.remove('hidden');
+    }
+
+    function startQuiz(courseId, chapterId, lessonFilter) {
+      state.currentCourseId = courseId;
+      state.currentChapterId = chapterId;
+      const course = curriculum.find(c => c.id === courseId);
+      const chapter = course.chapters.find(ch => ch.id === chapterId);
+      let qs = chapter.questions;
+      if (lessonFilter) {
+        const filtered = qs.filter(item => item.lesson === lessonFilter);
+        if (filtered.length > 0) qs = filtered;
+      }
+      state.currentQuestions = qs;
+      state.currentIndex = 0;
+      state.userAnswers = new Array(qs.length).fill(null);
+      state.quizTitle = lessonFilter ? `${chapter.title} - ${lessonFilter}` : `${course.title} | ${chapter.title}`;
+
+      document.getElementById('quizSubtitle').textContent = state.quizTitle;
+      document.getElementById('backFromQuizBtn').onclick = () => openCourse(courseId);
+
+      hideAllViews();
+      document.getElementById('quizView').classList.remove('hidden');
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const qObj = state.currentQuestions[state.currentIndex];
+      const total = state.currentQuestions.length;
+      document.getElementById('questionCounter').textContent = `السؤال ${state.currentIndex + 1} من ${total}`;
+
+      const selected = state.userAnswers[state.currentIndex];
+      let diagramHtml = '';
+      if (qObj.svg) {
+        diagramHtml = `
+          <div class="diagram-box">
+            ${qObj.svg}
+            ${qObj.caption ? `<div class="diagram-caption">${qObj.caption}</div>` : ''}
+          </div>
+        `;
+      }
+
+      const optionsHtml = qObj.options.map((opt, idx) => {
+        let cls = 'option-btn';
+        if (selected !== null) {
+          if (idx === qObj.answer) cls += ' correct';
+          else if (idx === selected) cls += ' wrong';
+        }
+        return `
+          <button class="${cls}" ${selected !== null ? 'disabled' : ''} onclick="selectOption(${idx})">
+            <span>${['أ', 'ب', 'ج', 'د'][idx]}.</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join('');
+
+      const expHtml = selected !== null ? `
+        <div class="explanation-box">
+          <strong>💡 التفسير العلمي:</strong> ${qObj.exp}
+        </div>
+      ` : '';
+
+      document.getElementById('questionArea').innerHTML = `
+        ${diagramHtml}
+        <div class="question-text">${qObj.q}</div>
+        <div class="options-grid">${optionsHtml}</div>
+        ${expHtml}
+      `;
+
+      document.getElementById('prevQuestionBtn').disabled = state.currentIndex === 0;
+      document.getElementById('nextQuestionBtn').textContent = state.currentIndex === total - 1 ? 'إنهاء وعرض النتيجة' : 'التالي';
+    }
+
+    function selectOption(idx) {
+      state.userAnswers[state.currentIndex] = idx;
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (state.currentIndex < state.currentQuestions.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      let correctCount = 0;
+      state.currentQuestions.forEach((q, idx) => {
+        if (state.userAnswers[idx] === q.answer) correctCount++;
+      });
+      const total = state.currentQuestions.length;
+      const pct = Math.round((correctCount / total) * 100);
+
+      state.completedChapters[state.currentChapterId] = Math.max(pct, state.completedChapters[state.currentChapterId] || 0);
+      safeSetStorage('tahsili_bio_done', JSON.stringify(state.completedChapters));
+
+      document.getElementById('finalScoreText').textContent = pct + '%';
+      document.getElementById('resultHeading').textContent = pct >= 80 ? `أبدعتِ يا ${state.studentName}!` : `محاولة رائعة يا ${state.studentName}، استمري في التدريب!`;
+      document.getElementById('resultDetails').textContent = `أجبتِ إجابة صحيحة على ${correctCount} من أصل ${total} أسئلة في (${state.quizTitle}).`;
+
+      document.getElementById('certStudentName').textContent = state.studentName;
+      document.getElementById('certBodyText').textContent =
+        `وذلك لإتمامها تدريبات (${state.quizTitle}) بنسبة إنجاز (${pct}%)، متمنين لها دوام التوفيق والوصول إلى القمة في الاختبار التحصيلي.`;
+
+      document.getElementById('certSection').classList.remove('hidden');
+      document.getElementById('backFromResultBtn').onclick = () => openCourse(state.currentCourseId);
+
+      state.showOnlyWrong = false;
+      document.getElementById('filterWrongBtn').textContent = 'عرض الأخطاء فقط';
+      renderReview();
+
+      hideAllViews();
+      document.getElementById('resultsView').classList.remove('hidden');
+    }
+
+    function toggleCertificate() {
+      document.getElementById('certSection').classList.toggle('hidden');
+    }
+
+    function toggleWrongFilter() {
+      state.showOnlyWrong = !state.showOnlyWrong;
+      document.getElementById('filterWrongBtn').textContent = state.showOnlyWrong ? 'عرض جميع الأسئلة' : 'عرض الأخطاء فقط';
+      renderReview();
+    }
+
+    function renderReview() {
+      const container = document.getElementById('reviewContainer');
+      const items = state.currentQuestions.map((q, idx) => {
+        const userAns = state.userAnswers[idx];
+        const isCorrect = userAns === q.answer;
+        if (state.showOnlyWrong && isCorrect) return '';
+        return `
+          <div class="quiz-card" style="border-right: 5px solid ${isCorrect ? 'var(--success)' : 'var(--danger)'};">
+            <div style="font-weight:800; color:${isCorrect ? 'var(--success)' : 'var(--danger)'}; margin-bottom:0.5rem;">
+              ${isCorrect ? '✓ إجابة صحيحة' : '✕ إجابة خاطئة'} - السؤال ${idx + 1}
+            </div>
+            <div class="question-text" style="font-size:1.05rem;">${q.q}</div>
+            <p style="font-size:0.92rem; margin-bottom:0.35rem;">
+              <strong>إجابتكِ:</strong> ${userAns !== null ? q.options[userAns] : 'لم يتم الاختيار'}
+            </p>
+            <p style="font-size:0.92rem; color:var(--success); margin-bottom:0.6rem;">
+              <strong>الإجابة الصحيحة:</strong> ${q.options[q.answer]}
+            </p>
+            <div class="explanation-box">
+              <strong>💡 التفسير العلمي:</strong> ${q.exp}
+            </div>
+          </div>
+        `;
+      }).join('');
+      container.innerHTML = items || '<div class="quiz-card" style="text-align:center;">🎉 لا توجد أخطاء لمراجعتها، جميع إجاباتكِ صحيحة!</div>';
+    }
+
+    function retryQuiz() {
+      startQuiz(state.currentCourseId, state.currentChapterId, null);
+    }
+
+    init();
+  </script>
+</body>
+</html>
